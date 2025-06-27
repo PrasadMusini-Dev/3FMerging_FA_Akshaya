@@ -325,6 +325,7 @@ public class QuickPayActivity extends BaseActivity implements QuickPayDataAdapte
 
     private void getQuckPay() {
         mdilogue.show();
+
         ApiService service = ServiceFactory.createRetrofitService(this, ApiService.class);
         mSubscription = service.getquick(APIConstantURL.GetUnPayedCollectionsByFarmerCode + Farmer_code)
                 .subscribeOn(Schedulers.newThread())
@@ -349,37 +350,33 @@ public class QuickPayActivity extends BaseActivity implements QuickPayDataAdapte
                             e.printStackTrace();
                         }
                         mdilogue.dismiss();
-                     //   showDialog(QuickPayActivity.this, getString(R.string.server_error));
+                        //   showDialog(QuickPayActivity.this, getString(R.string.server_error));
                     }
 
                     @Override
                     public void onNext(QuickPayModel quickPayModel) {
                         mdilogue.dismiss();
 
+                        if (quickPayModel.getListResult() != null && quickPayModel.getListResult().size()!=0 ) {
+                            quickPayModelData = quickPayModel;
+                            // check can we raise quick pay or not
 
-                            if (quickPayModel.getListResult() != null ) {
+                            cstatecode = quickPayModelData.getListResult().get(0).getStateCode();
+                            cdistrictId  = quickPayModelData.getListResult().get(0).getDistrictId();
+                            Log.d("CollectionStateCode", cstatecode + "");
+                            IsQuickPayBlockDate();
 
-                                quickPayModelData = quickPayModel;
-                                // check can we raise quick pay or not
 
-                                cstatecode = quickPayModelData.getListResult().get(0).getStateCode();
-                                cdistrictId  = quickPayModelData.getListResult().get(0).getDistrictId();
-
-                                IsQuickPayBlockDate();
-
-                            } else {
-                                noRecords.setVisibility(View.VISIBLE);
-                                // no_data.setText("No " + name + " Found");
-                                recyclerView.setVisibility(View.GONE);
-                                nextButton.setVisibility(View.GONE);
-                            }
-
+                        } else {
+                            noRecords.setVisibility(View.VISIBLE);
+                            // no_data.setText("No " + name + " Found");
+                            recyclerView.setVisibility(View.GONE);
+                            nextButton.setVisibility(View.GONE);
+                        }
 
                         Log.d("", "onNext: " + quickPayModel);
 
-
                     }
-
 
                 });
     }

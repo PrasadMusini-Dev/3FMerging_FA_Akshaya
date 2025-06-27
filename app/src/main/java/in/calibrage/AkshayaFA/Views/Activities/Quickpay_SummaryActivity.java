@@ -12,6 +12,7 @@ import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
+import android.graphics.Rect;
 import android.graphics.drawable.Animatable;
 import android.media.MediaScannerConnection;
 import android.net.Uri;
@@ -246,10 +247,11 @@ public class Quickpay_SummaryActivity extends BaseActivity {
             Mobile_number = catagoriesList.getResult().getFarmerDetails().get(0).getContactNumber();
         }
         Farmername =farmer_full_name.replace("null", "");
+        Log.e("Farmername===", Farmername+"");
 //
         User_id= created_user.getResult().getUserInfos().getId();
         Log.e("created_user===", String.valueOf(User_id));
-    statecode = catagoriesList.getResult().getFarmerDetails().get(0).getStateCode();
+        statecode = catagoriesList.getResult().getFarmerDetails().get(0).getStateCode();
         statename =catagoriesList.getResult().getFarmerDetails().get(0).getStateName();
 
         districtId = SharedPrefsData.getInstance(this).getIntFromSharedPrefs("districtId");
@@ -397,7 +399,7 @@ public class Quickpay_SummaryActivity extends BaseActivity {
         //  ImageView image = (ImageView) dialog.findViewById(R.id.image);
         // image.setImageResource(R.drawable.ic_launcher);
 
-         dialogButton = (Button) dialog.findViewById(R.id.dialogButtonOK);
+        dialogButton = (Button) dialog.findViewById(R.id.dialogButtonOK);
         // if button is clicked, close the custom dialog
         dialogButton.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -599,10 +601,10 @@ public class Quickpay_SummaryActivity extends BaseActivity {
             }
 //             formula  total = (ffbCost -transaction Fee   -quickpay fee )  - due
             sumoftotalamounttopay = (totalFFBcost - totaltransactionfee - totalquickfee) - totalDueamount;
-           // sumoftotalamounttopay = totalFFBcost - totaltransactionfee - totalquickfee - -44;
+            // sumoftotalamounttopay = totalFFBcost - totaltransactionfee - totalquickfee - -44;
             Log.d("sumtotalamounttopay", sumoftotalamounttopay + "");
 
-            totalpay.setText(df.format(sumoftotalamounttopay));  
+            totalpay.setText(df.format(sumoftotalamounttopay));
 
         }
 
@@ -928,7 +930,6 @@ public class Quickpay_SummaryActivity extends BaseActivity {
         if (d1 > 0.0) {
             mdilogue.show();
             JsonObject object = quickReuestobject();
-            Log.e("object===",object+"");
 
             ApiService service = ServiceFactory.createRetrofitService(this, ApiService.class);
             mSubscription = service.postquickpay(object)
@@ -977,65 +978,6 @@ public class Quickpay_SummaryActivity extends BaseActivity {
         }
 
     }
-//    private void showSuccesspdf(String result) {
-//;
-//        mdilogue.show();
-//        final Dialog dialog = new Dialog(this);
-//
-//        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
-//        dialog.setCancelable(false);
-//        if (langID == 2)
-//            updateResources(this, "te");
-//        else
-//            updateResources(this, "en-US");
-//        dialog.setContentView(R.layout.pdf_dialog);
-//        final WebView webView = dialog.findViewById(R.id.webView);
-//        Button btn_dialog = dialog.findViewById(R.id.btn_dialog);
-//        TextView request_head = dialog.findViewById(R.id.request_head);
-//        request_head.setText(getResources().getString(R.string.quick_pdf));
-//       // WebSettings settings = webView.getSettings();
-//        webView.getSettings().setJavaScriptEnabled(true);
-//        webView.getSettings().setSupportZoom(true);
-//        webView.getSettings().setBuiltInZoomControls(true);
-//
-//
-//
-//
-//        webView.setWebViewClient(new WebViewClient() {
-//            @Override
-//            public void onPageStarted(WebView view, String url, Bitmap favicon) {
-//                super.onPageStarted(view, url, favicon);
-//
-//                webView.loadUrl("javascript:(function() { " +
-//                        "document.querySelector('[role=\"toolbar\"]').remove();})()");
-//                mdilogue.show();
-//            }
-//            @Override
-//            public void onPageFinished(WebView view, String url) {
-//                super.onPageFinished(view, url);
-//                webView.loadUrl("javascript:(function() { " +
-//                        "document.querySelector('[role=\"toolbar\"]').remove();})()");
-//                mdilogue.dismiss();
-//            }
-//        });
-//
-//        PdfWebViewClient pdfWebViewClient = new PdfWebViewClient(Quickpay_SummaryActivity.this, webView);
-//        pdfWebViewClient.loadPdfUrl("https://www.google.co.in/url?sa=t&rct=j&q=&esrc=s&source=web&cd=1&ved=0ahUKEwjgwIfp3KXSAhXrhFQKHQqEDHYQFggZMAA&url=http%3A%2F%2Fwww.orimi.com%2Fpdf-test.pdf&usg=AFQjCNERYYcSfMLS5ukBcT2Qy11YxEhXqw&cad=rja");
-////
-//        btn_dialog.setOnClickListener(new View.OnClickListener() {
-//            @RequiresApi(api = Build.VERSION_CODES.M)
-//            @Override
-//            public void onClick(View v) {
-//                dialog.dismiss();
-//                List<MSGmodel> displayList = new ArrayList<>();
-//
-//                showSuccessDialog(displayList, getResources().getString(R.string.qucick_success));
-////
-//            }
-//        });
-//        dialog.show();
-//
-//    }
 
     private void showSuccesspdf(final String result) {
         mdilogue.show();
@@ -1087,6 +1029,68 @@ public class Quickpay_SummaryActivity extends BaseActivity {
 
         dialog.show();
     }
+
+//    private void showSuccesspdf(String result) {
+//;
+//        mdilogue.show();
+//        final Dialog dialog = new Dialog(this);
+//
+//        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+//        dialog.setCancelable(false);
+//        if (langID == 2)
+//            updateResources(this, "te");
+//        else
+//            updateResources(this, "en-US");
+//        dialog.setContentView(R.layout.pdf_dialog);
+//        final WebView webView = dialog.findViewById(R.id.webView);
+//        Button btn_dialog = dialog.findViewById(R.id.btn_dialog);
+//        TextView request_head = dialog.findViewById(R.id.request_head);
+//        request_head.setText(getResources().getString(R.string.quick_pdf));
+//       // WebSettings settings = webView.getSettings();
+//        webView.getSettings().setJavaScriptEnabled(true);
+//        webView.getSettings().setSupportZoom(true);
+//        webView.getSettings().setBuiltInZoomControls(true);
+//
+//
+//
+//
+//        webView.setWebViewClient(new WebViewClient() {
+//            @Override
+//            public void onPageStarted(WebView view, String url, Bitmap favicon) {
+//                super.onPageStarted(view, url, favicon);
+//
+//                webView.loadUrl("javascript:(function() { " +
+//                        "document.querySelector('[role=\"toolbar\"]').remove();})()");
+//                mdilogue.show();
+//            }
+//            @Override
+//            public void onPageFinished(WebView view, String url) {
+//                super.onPageFinished(view, url);
+//                webView.loadUrl("javascript:(function() { " +
+//                        "document.querySelector('[role=\"toolbar\"]').remove();})()");
+//                mdilogue.dismiss();
+//            }
+//        });
+//
+//        PdfWebViewClient pdfWebViewClient = new PdfWebViewClient(Quickpay_SummaryActivity.this, webView);
+//        pdfWebViewClient.loadPdfUrl(
+//                "https://www.google.co.in/url?sa=t&rct=j&q=&esrc=s&source=web&cd=1&ved=0ahUKEwjgwIfp3KXSAhXrhFQKHQqEDHYQFggZMAA&url=http%3A%2F%2Fwww.orimi.com%2Fpdf-test.pdf&usg=AFQjCNERYYcSfMLS5ukBcT2Qy11YxEhXqw&cad=rja");
+////
+//        btn_dialog.setOnClickListener(new View.OnClickListener() {
+//            @RequiresApi(api = Build.VERSION_CODES.M)
+//            @Override
+//            public void onClick(View v) {
+//                dialog.dismiss();
+//                List<MSGmodel> displayList = new ArrayList<>();
+//
+//                showSuccessDialog(displayList, getResources().getString(R.string.qucick_success));
+////
+//            }
+//        });
+//        dialog.show();
+//
+//    }
+
 
     @RequiresApi(api = Build.VERSION_CODES.KITKAT)
     private JsonObject quickReuestobject() {
@@ -1196,39 +1200,86 @@ public class Quickpay_SummaryActivity extends BaseActivity {
         String val_codes = arrayTOstring(post_codes);
         Log.d(TAG, "------ analysis ------ >> get values in String(): " + val_codes);
         requestModel.setCollectionIds(val);
-requestModel.setIsSpecialPay(false);
+        requestModel.setIsSpecialPay(false);
         requestModel.setCollectionCodes(val_codes);
         //  requestModel.setCost(Double.parseDouble(ffbCostTxt.getText().toString()));
         requestModel.setNetWeight(total_weight);
         requestModel.setSignatureExtension(".png");
-        Bitmap src = BitmapFactory.decodeResource(getResources(), R.drawable.rectangle_white); // the original file yourimage.jpg i added in resources
+//        Bitmap src = BitmapFactory.decodeResource(getResources(), R.drawable.rectangle_white); // the original file yourimage.jpg i added in resources
+//        Bitmap dest = Bitmap.createBitmap(src.getWidth(), src.getHeight(), Bitmap.Config.ARGB_8888);
+//
+//        Log.e("dest=",dest+"");
+//
+//        Canvas cs = new Canvas(dest);
+//        Paint tPaint = new Paint();
+//        tPaint.setTextSize(30);
+//        tPaint.setColor(Color.BLACK);
+//
+//
+//        tPaint.setStyle(Paint.Style.FILL);
+//        cs.drawBitmap(src, 0f, 0f, null);
+//        float height = tPaint.measureText("yY");
+//        float width = tPaint.measureText(Farmername);
+//        float x_coord = (src.getWidth() - width)/2;
+//        cs.drawText(Farmername, x_coord, height+160f, tPaint); // 15f is to put space between top edge and the text, if you want to change it, you can
+//        try {
+//            dest.compress(Bitmap.CompressFormat.JPEG, 100, new FileOutputStream(new File("/sdcard/ImageAfterAddingText.jpg")));
+//
+//            Log.e("dest=",dest+"");
+//            // dest is Bitmap, if you want to preview the final image, you can display it on screen also before saving
+//        } catch (FileNotFoundException e) {
+//            // TODO Auto-generated catch block
+//            e.printStackTrace();
+//        }
+        Bitmap src = BitmapFactory.decodeResource(getResources(), R.drawable.rectangle_white);
+        if (src == null) {
+            Log.e("Error", "Source Bitmap is null");
+            //  return;
+        }
+
+// Create a mutable copy
         Bitmap dest = Bitmap.createBitmap(src.getWidth(), src.getHeight(), Bitmap.Config.ARGB_8888);
-
-        Log.e("dest=",dest+"");
-
         Canvas cs = new Canvas(dest);
         Paint tPaint = new Paint();
         tPaint.setTextSize(30);
         tPaint.setColor(Color.BLACK);
-
-
         tPaint.setStyle(Paint.Style.FILL);
-        cs.drawBitmap(src, 0f, 0f, null);
-        float height = tPaint.measureText("yY");
-        float width = tPaint.measureText(Farmername);
-        float x_coord = (src.getWidth() - width)/2;
-        cs.drawText(Farmername, x_coord, height+160f, tPaint); // 15f is to put space between top edge and the text, if you want to change it, you can
-        try {
-            dest.compress(Bitmap.CompressFormat.JPEG, 100, new FileOutputStream(new File("/sdcard/ImageAfterAddingText.jpg")));
+        tPaint.setAntiAlias(true);
 
-            Log.e("dest=",dest+"");
-            // dest is Bitmap, if you want to preview the final image, you can display it on screen also before saving
-        } catch (FileNotFoundException e) {
-            // TODO Auto-generated catch block
+// Draw original image
+        cs.drawBitmap(src, 0f, 0f, null);
+
+// Measure text size correctly
+        Rect textBounds = new Rect();
+        String text = Farmername != null ? Farmername : "Default Name";
+        tPaint.getTextBounds(text, 0, text.length(), textBounds);
+
+        float x_coord = (src.getWidth() - textBounds.width()) / 2f;
+        float y_coord = (src.getHeight() / 2f) + (textBounds.height() / 2f);
+
+// Draw text
+        cs.drawText(text, x_coord, y_coord, tPaint);
+
+// Save the image
+        try {
+            File file = new File(getExternalFilesDir(Environment.DIRECTORY_PICTURES), "ImageAfterAddingText.jpg");
+            FileOutputStream out = new FileOutputStream(file);
+            dest.compress(Bitmap.CompressFormat.JPEG, 100, out);
+            out.flush();
+            out.close();
+            Log.e("Saved Image Path", file.getAbsolutePath());
+        } catch (IOException e) {
             e.printStackTrace();
         }
 
+// Convert Bitmap to Base64
         requestModel.setSignatureName(CommonUtil.bitMaptoBase64(dest));
+
+//// Recycle bitmaps to free memory
+//        src.recycle();
+//        dest.recycle();
+//
+//        requestModel.setSignatureName(CommonUtil.bitMaptoBase64(dest));
         //
 
         //    requestModel.setSignatureName(CommonUtil.bitMaptoBase64(decodedByte));

@@ -290,10 +290,10 @@ public class OtpActivity extends BaseActivity {
     }
 
     private void GetServicesByStateCode(String statecode, final String statename) {
-
-        Log.e("state===",statecode);
+        Log.e("state===", statecode);
         final ApiService service = ServiceFactory.createRetrofitService(this, ApiService.class);
-        mSubscription = service.getservices(APIConstantURL.GetServicesByStateCode+statecode)
+
+        mSubscription = service.getservices(APIConstantURL.GetServicesByStateCode + statecode)
                 .subscribeOn(Schedulers.newThread())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(new Subscriber<GetServicesByStateCode>() {
@@ -304,77 +304,63 @@ public class OtpActivity extends BaseActivity {
 
                     @Override
                     public void onError(Throwable e) {
+                        mdilogue.dismiss();
                         if (e instanceof HttpException) {
-                            ((HttpException) e).code();
-                            ((HttpException) e).message();
-                            ((HttpException) e).response().errorBody();
                             try {
-                                ((HttpException) e).response().errorBody().string();
+                                Log.e("API Error", ((HttpException) e).response().errorBody().string());
                             } catch (IOException e1) {
                                 e1.printStackTrace();
                             }
-                            e.printStackTrace();
                         }
-                        mdilogue.dismiss();
                         showDialog(OtpActivity.this, getString(R.string.server_error));
                     }
 
                     @Override
                     public void onNext(GetServicesByStateCode getServicesByStateCode) {
                         mdilogue.cancel();
-                        if (getServicesByStateCode.getListResult() != null && getServicesByStateCode.getListResult().size()!= 0 ) {
+                        boolean isRequestTypeAvailable = false;
 
+                        if (getServicesByStateCode.getListResult() != null && !getServicesByStateCode.getListResult().isEmpty()) {
                             for (int i = 0; i < getServicesByStateCode.getListResult().size(); i++) {
+                                int serviceTypeId = getServicesByStateCode.getListResult().get(i).getServiceTypeId();
 
-                                if (Requested_type.contains("QuickPay") && getServicesByStateCode.getListResult().get(i).getServiceTypeId() == 13) {
-                                    Intent intent = new Intent(getApplicationContext(), QuickPayActivity.class);
-                                    intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                                    intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                                    intent.setFlags(Intent.FLAG_ACTIVITY_NO_HISTORY);
-                                    startActivity(intent);
-                                    finish();
+                                if (Requested_type.contains("QuickPay") && serviceTypeId == 13) {
+                                    navigateToActivity(QuickPayActivity.class);
+                                    isRequestTypeAvailable = true;
+                                    break;
+                                } else if (Requested_type.contains("Visit") && serviceTypeId == 14) {
+                                    navigateToActivity(RequestVisitActivity.class);
+                                    isRequestTypeAvailable = true;
+                                    break;
+                                } else if (Requested_type.contains("Loan") && serviceTypeId == 28) {
+                                    navigateToActivity(LoanActivity.class);
+                                    isRequestTypeAvailable = true;
+                                    break;
+                                } else if (Requested_type.contains("Transport") && serviceTypeId == 108) {
+                                    navigateToActivity(TransportplotActivity.class);
+                                    isRequestTypeAvailable = true;
+                                    break;
                                 }
-
-                               else if (Requested_type.contains("Visit")&& getServicesByStateCode.getListResult().get(i).getServiceTypeId() == 14) {
-                                    Intent intent = new Intent(getApplicationContext(), RequestVisitActivity.class);
-                                    intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                                    intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                                    intent.setFlags(Intent.FLAG_ACTIVITY_NO_HISTORY);
-                                    startActivity(intent);
-                                    finish();
-                                }
-                              else  if (Requested_type.contains("Loan") && getServicesByStateCode.getListResult().get(i).getServiceTypeId() == 28) {
-                                    Intent intent = new Intent(getApplicationContext(), LoanActivity.class);
-                                    intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                                    intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                                    intent.setFlags(Intent.FLAG_ACTIVITY_NO_HISTORY);
-                                    startActivity(intent);
-                                    finish();
-
-                                }
-                                else  if (Requested_type.contains("Transport") && getServicesByStateCode.getListResult().get(i).getServiceTypeId() == 108) {
-                                    Intent intent = new Intent(getApplicationContext(), TransportplotActivity  .class);
-                                    intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                                    intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                                    intent.setFlags(Intent.FLAG_ACTIVITY_NO_HISTORY);
-                                    startActivity(intent);
-                                    finish();
-
-                                }
-
-//}
                             }
-                        } else{
-                            showDialog(OtpActivity.this, Requested_type + " service was not available for the " + statename);
                         }
 
+                        // If no matching request type is found, show an error message
+                        if (!isRequestTypeAvailable) {
+                            showDialog(OtpActivity.this, Requested_type+" service was not available for the " + statename);
+                        }
                     }
+                });
+    }
+
+    // Helper function to launch an activity
+    private void navigateToActivity(Class<?> activityClass) {
+        Intent intent = new Intent(getApplicationContext(), activityClass);
+        intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_NO_HISTORY);
+        startActivity(intent);
+        finish();
+    }
 
 
-
-
-
-                });}
 
 
     @Override

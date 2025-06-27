@@ -49,7 +49,7 @@ public class ModelpoleAdapter extends RecyclerView.Adapter<ModelpoleAdapter.View
     public Context mContext;
     PopupWindow popUp;
     LinearLayout layout;
-    TextView Product_Name,product_price, discountprice,productsize,gst_price,cancel,instock,productsize_label;
+    TextView Product_Name,product_price, discountprice,productsize,gst_price,cancel,instock,productsize_label,gst_label;
     Double discount_cost, itemcost;
     WindowManager.LayoutParams params;
     LinearLayout mainLayout;
@@ -88,7 +88,7 @@ public class ModelpoleAdapter extends RecyclerView.Adapter<ModelpoleAdapter.View
     }
 
     @Override
-    public void onBindViewHolder(final ViewHolder holder, final int position) {
+    public void onBindViewHolder(final ViewHolder holder, @SuppressLint("RecyclerView") final int position) {
 
         final ModelFert superHero = list_products.get(position);
 
@@ -100,7 +100,7 @@ public class ModelpoleAdapter extends RecyclerView.Adapter<ModelpoleAdapter.View
 
         Picasso.with(mContext )
                 .load(superHero.getImageUrl())
-                .error(R.drawable.ic_applogo )
+                .error(R.drawable.noproduct_image )
                 .placeholder( R.drawable.progress_animation)
                 .into(holder.imageView);
         holder.currentFoodName.setText(superHero.getName());
@@ -134,6 +134,9 @@ public class ModelpoleAdapter extends RecyclerView.Adapter<ModelpoleAdapter.View
 
         //  holder.disc.setText(superHero.getDescription());
 
+
+
+
         if(superHero.getmQuantity() <= superHero.getAvail_quantity()) {
             holder.quantityText.setText("" + superHero.getmQuantity());
             holder.addMeal.setEnabled(true);
@@ -142,13 +145,15 @@ public class ModelpoleAdapter extends RecyclerView.Adapter<ModelpoleAdapter.View
             Log.e("=======================",superHero.getAvail_quantity()+"");
             showDialog(mContext, "Available only " + superHero.getAvail_quantity() + " "+superHero.getName() + "  Products in this Godown ");
         }
+
+
+
         if (String.valueOf(superHero.getSize())!= null &&superHero.getSize()!= 0 ) {
             holder.size.setVisibility(View.VISIBLE);
             holder.size.setText(superHero.getSize() + " " + superHero.getUomType());
         } else {
             holder.size.setVisibility(View.GONE);
         }
-
 
 //        if (superHero.getAvail_quantity()== 0){
 //            holder.card_view.setVisibility(View.GONE);
@@ -259,26 +264,27 @@ public class ModelpoleAdapter extends RecyclerView.Adapter<ModelpoleAdapter.View
                             if(currentQTY==superHero.getAvail_quantity()){
                                 holder.addMeal.setEnabled(false);
                                 product_new.setQuandity(currentQTY);
-
+                                // Update only the quantity view, not the whole item
+                                holder.quantityText.setText(String.valueOf(product_new.getQuandity()));
                                 showDialog(mContext, "Available only " + superHero.getAvail_quantity() + " "+superHero.getName() + "  Products in this Godown ");
 
                             }else {
                                 product_new.setQuandity(currentQTY + 1);
-
+                                holder.quantityText.setText(String.valueOf(currentQTY + 1));
                             }
 
                             myProducts.set(i, product_new);
                             Log.d("PRODUCT ", "---- analysis -----(Update new)  " + product_new.getQuandity());
                             superHero.setmQuantity(product_new.getQuandity());
 
-                            // holder.quantityText.setText("x " + product_new.getQuandity());
-                            notifyItemChanged(position);
+                            holder.quantityText.setText("" + product_new.getQuandity());
+                            //   notifyItemChanged(position);
 
                         }
                     }
 
                 } else {
-                    if (superHero.getmAmount().equals("null")) {
+                    if (superHero.getmAmount().equals("null")&& superHero.getmAmount().equalsIgnoreCase("0.0") && superHero.getmAmount()== "0.0" ) {
                         itemcost = Double.valueOf(superHero.getPrice());
                     } else {
                         itemcost = Double.valueOf(superHero.getmAmount());
@@ -287,7 +293,7 @@ public class ModelpoleAdapter extends RecyclerView.Adapter<ModelpoleAdapter.View
                     Log.d("PRODUCT ", "---- analysis -----(itemcost)  :" + itemcost);
 
                     //  Double gst = Double.valueOf(superHero.getgst());
-                    double Gst =    Double.parseDouble(superHero.getgst());
+                    double Gst =  Double.parseDouble(superHero.getgst());
                     Log.d("PRODUCT ", "---- analysis -----(gst)  :" + Gst);
                     //Double onlygst = (gst / itemcost) * 100;
                     double onlygst = (itemcost / 100.0f) * Gst;
@@ -298,12 +304,11 @@ public class ModelpoleAdapter extends RecyclerView.Adapter<ModelpoleAdapter.View
                     //double Gst =    Double.parseDouble(superHero.getgst());
                     double total_amount = Double.parseDouble(df.format(finalwithGST));
                     Log.d("PRODUCT ", "---- analysis -----  " + total_amount);
-                    myProducts.add(new Product_new(1, superHero.getName(), itemcost, total_amount,Gst, itemcost, superHero.getId(), superHero.getSize(),
-                            superHero.getProduct_code()));
+                    myProducts.add(new Product_new(1, superHero.getName(), itemcost, total_amount,Gst, itemcost, superHero.getId(), superHero.getSize(), superHero.getProduct_code()));
                     Log.d("PRODUCT ", "---- analysis -----(Add new)  ");
                     superHero.setmQuantity(1);
-
-                    notifyItemChanged(position);
+                    holder.quantityText.setText("1");
+                    //  notifyItemChanged(position);
                 }
                 caliculateTotalAmount();
                 listner.updated(position, myProducts);
@@ -323,12 +328,16 @@ public class ModelpoleAdapter extends RecyclerView.Adapter<ModelpoleAdapter.View
                                 product_new.setQuandity(currentQTY - 1);
                                 myProducts.set(i, product_new);
                                 superHero.setmQuantity(product_new.getQuandity());
-
-                                notifyItemChanged(position);
+                                holder.quantityText.setText(String.valueOf(product_new.getQuandity()));
+                                if (product_new.getQuandity() < superHero.getAvail_quantity()) {
+                                    holder.addMeal.setEnabled(true);
+                                }
+                                // notifyItemChanged(position);
                             } else {
                                 myProducts.remove(i);
                                 superHero.setmQuantity(0);
-                                notifyItemChanged(position);
+                                holder.quantityText.setText("0");
+                                //   notifyItemChanged(position);
                             }
 
                             Log.d("PRODUCT ", "---- analysis -----(Remove)  " + product_new.getQuandity());
@@ -376,8 +385,6 @@ public class ModelpoleAdapter extends RecyclerView.Adapter<ModelpoleAdapter.View
 
         final PopupWindow   popup = new PopupWindow(layout, ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, true);
 
-
-
         LayoutInflater inflater = (LayoutInflater) mContext.getSystemService(Context.LAYOUT_INFLATER_SERVICE);
         View layout = inflater.inflate(R.layout.popup_content, null);
         TextView text = layout.findViewById(R.id.product_description);
@@ -391,6 +398,7 @@ public class ModelpoleAdapter extends RecyclerView.Adapter<ModelpoleAdapter.View
         productsize_label=layout.findViewById(R.id.productsize_label);
         cancel=layout.findViewById(R.id.cancel);
         gst_price=layout.findViewById(R.id.gst_price);
+        gst_label = layout.findViewById(R.id.gst_label);
         if(Description != null && !Description .isEmpty()){
             des_linear.setVisibility(View.VISIBLE);
             Log.e("Description====336",Description);
@@ -399,8 +407,9 @@ public class ModelpoleAdapter extends RecyclerView.Adapter<ModelpoleAdapter.View
             Log.e("Description====339",Description);
             des_linear.setVisibility(View.GONE);
         }
-        text.setText(Description);
-        Picasso.with(mContext).load(image_url).error(R.drawable.ic_user).placeholder( R.drawable.progress_animation).into(new_image);
+        text.setText(Description != null ? Description.trim() : "");
+
+        Picasso.with(mContext).load(image_url).error(R.drawable.noproduct_image).placeholder( R.drawable.progress_animation).into(new_image);
 
         new_image.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -412,7 +421,7 @@ public class ModelpoleAdapter extends RecyclerView.Adapter<ModelpoleAdapter.View
                 TextView cancel =mView.findViewById(R.id.cancel);
                 //  Picasso.with(mContext).load(getCollectionInfoById.getResult().getReceiptImg()).error(R.drawable.ic_user).into(photoView);
                 PhotoView photoView = mView.findViewById(R.id.imageView);
-                Picasso.with(mContext).load(image_url).error(R.drawable.ic_user).placeholder( R.drawable.progress_animation).into(photoView);
+                Picasso.with(mContext).load(image_url).error(R.drawable.noproduct_image).placeholder( R.drawable.progress_animation).into(photoView);
                 //photoView.setImageResource(Integer.parseInt(getCollectionInfoById.getResult().getReceiptImg()));
                 mBuilder.setView(mView);
 
@@ -431,17 +440,24 @@ public class ModelpoleAdapter extends RecyclerView.Adapter<ModelpoleAdapter.View
         // double total_amount = Double.parseDouble(df.format(finalwithGST));
         //  imageLoader.get(image_url, ImageLoader.getImageListener(new_image, R.mipmap.ic_launcher, android.R.drawable.ic_dialog_alert));
         Product_Name.setText(": "+ProductName);
-        product_price.setText("  "+df.format(Math.round(discount_price)));
-        discountprice.setText(": "+df.format(Math.round(price)));
-        if(product_size!=null && Integer.valueOf( product_size)!=0) {
+        product_price.setText("  "+df.format(discount_price));
+        discountprice.setText(": "+df.format(price));
+        if(product_size!= null && !product_size.equals("0.0")) {
             productsize.setText(": " + product_size + " " + Product_uom);
         }
         else{
             productsize.setVisibility(View.GONE);
             productsize_label.setVisibility(View.GONE);
         }
+        Log.e("gstprice ",gstprice);
+        if (gstprice != null && !gstprice.isEmpty() && !gstprice.equals("0.0") && !gstprice.equals("0")) {
+            gst_price.setText(": " + gstprice);
+        } else {
+            gst_price.setVisibility(View.GONE);
+            gst_label.setVisibility(View.GONE);
+        }
 
-        gst_price.setText(": "+gstprice);
+
         instock.setText(": "+Available_quantity);
         Log.e("finalamount ",final_amount);
         if(final_amount.equalsIgnoreCase("null") || final_amount.equalsIgnoreCase(discount_price +"")){
@@ -470,22 +486,7 @@ public class ModelpoleAdapter extends RecyclerView.Adapter<ModelpoleAdapter.View
         p.flags = WindowManager.LayoutParams.FLAG_DIM_BEHIND;
         p.dimAmount = 0.3f;
         wm.updateViewLayout(container, p);
-//         container = popup.getContentView().getRootView();
-//        if(container != null) {
-//            WindowManager wm = (WindowManager) context.getSystemService(Context.WINDOW_SERVICE);
-//            WindowManager.LayoutParams p = (WindowManager.LayoutParams) container.getLayoutParams();
-//            p.flags = WindowManager.LayoutParams.FLAG_BLUR_BEHIND;
 //
-//            p.dimAmount = 0.3f;
-//            if (wm != null) {
-//                wm.updateViewLayout(container, p);
-//            }
-
-        //   }
-
-
-        // Closes the popup window when touch outside of it - when looses focus
-//        popup.setOutsideTouchable(true);
         popup.setFocusable(true);
 
         cancel.setOnClickListener(new View.OnClickListener() {

@@ -361,82 +361,128 @@ public class Farmar_Login extends BaseActivity {
                     @Override
                     public void onNext(GetServicesByStateCode getServicesByStateCode) {
                         mdilogue.cancel();
-                        if (getServicesByStateCode.getListResult() != null && getServicesByStateCode.getListResult().size()!= 0 ) {
-
-                            for (int i = 0; i < getServicesByStateCode.getListResult().size(); i++) {
-
-                                if (Request_Type.equalsIgnoreCase("Labour Request") && getServicesByStateCode.getListResult().get(i).getServiceTypeId() == 11) {
-
-                                    Intent intent = new Intent(getApplicationContext(), LabourRecommendationsActivity.class);
-                                    intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                                    intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                                    intent.setFlags(Intent.FLAG_ACTIVITY_NO_HISTORY);
-                                    startActivity(intent);
-                                    finish();
-
-                                }
-                                else if (Request_Type.equalsIgnoreCase("Fertilizer")&& getServicesByStateCode.getListResult().get(i).getServiceTypeId() == 12) {
-                                    Intent intent = new Intent(getApplicationContext(), Godown_list.class);
-                                    intent.putExtra("godown", "fert");
-                                    intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                                    intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                                    intent.setFlags(Intent.FLAG_ACTIVITY_NO_HISTORY);
-                                    startActivity(intent);
-                                    finish();
-                                }
-                                else if (Request_Type.equalsIgnoreCase("Equipment")&& getServicesByStateCode.getListResult().get(i).getServiceTypeId() == 10) {
-                                Intent intent = new Intent(getApplicationContext(), Godown_list.class);
-                                intent.putExtra("godown","pole");
-                                intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                                intent.setFlags(Intent.FLAG_ACTIVITY_NO_HISTORY);
-                                startActivity(intent);
-                                finish();
-                            }
-                                else if (Request_Type.equalsIgnoreCase("BioLab")&& getServicesByStateCode.getListResult().get(i).getServiceTypeId() == 107) {
-                                    Intent intent = new Intent(getApplicationContext(), Godown_list.class);
-                                    intent.putExtra("godown","bioLab");
-                                    intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                                    intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                                    intent.setFlags(Intent.FLAG_ACTIVITY_NO_HISTORY);
-                                    startActivity(intent);
-                                    finish();
-                                }
-                                else if (Request_Type.equalsIgnoreCase("edibleoil")&& getServicesByStateCode.getListResult().get(i).getServiceTypeId() == 116) {
-                                    Intent intent = new Intent(getApplicationContext(), Godown_list.class);
-                                    intent.putExtra("godown", "edible_oil");
-                                    intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                                    intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                                    intent.setFlags(Intent.FLAG_ACTIVITY_NO_HISTORY);
-                                    startActivity(intent);
-                                    finish();
-                                }
+//                        if (getServicesByStateCode.getListResult() != null && getServicesByStateCode.getListResult().size()!= 0 ) {
 //
-
-//                                if(Request_Type.equalsIgnoreCase("special")&& getServicesByStateCode.getListResult().get(i).getServiceTypeId() == 13) {
+//                            for (int i = 0; i < getServicesByStateCode.getListResult().size(); i++) {
+//
+//                                if (Request_Type.equalsIgnoreCase("Labour Request") && getServicesByStateCode.getListResult().get(i).getServiceTypeId() == 11) {
+//
+//                                    Intent intent = new Intent(getApplicationContext(), LabourRecommendationsActivity.class);
+//                                    intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+//                                    intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+//                                    intent.setFlags(Intent.FLAG_ACTIVITY_NO_HISTORY);
+//                                    startActivity(intent);
+//                                    finish();
+//
+//                                }
+//                                else if (Request_Type.equalsIgnoreCase("Fertilizer")&& getServicesByStateCode.getListResult().get(i).getServiceTypeId() == 12) {
 //                                    Intent intent = new Intent(getApplicationContext(), Godown_list.class);
-//                                    intent.putExtra("godown","pole");
+//                                    intent.putExtra("godown", "fert");
 //                                    intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
 //                                    intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
 //                                    intent.setFlags(Intent.FLAG_ACTIVITY_NO_HISTORY);
 //                                    startActivity(intent);
 //                                    finish();
 //                                }
-//                                else{
-//                                    showDialog(Farmar_Login.this, "Special Pay service was not available for the" + statename);
+//                                else if (Request_Type.equalsIgnoreCase("Equipment")&& getServicesByStateCode.getListResult().get(i).getServiceTypeId() == 10) {
+//                                Intent intent = new Intent(getApplicationContext(), Godown_list.class);
+//                                intent.putExtra("godown","pole");
+//                                intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+//                                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+//                                intent.setFlags(Intent.FLAG_ACTIVITY_NO_HISTORY);
+//                                startActivity(intent);
+//                                finish();
+//                            }
+//                                else if (Request_Type.equalsIgnoreCase("BioLab")&& getServicesByStateCode.getListResult().get(i).getServiceTypeId() == 107) {
+//                                    Intent intent = new Intent(getApplicationContext(), Godown_list.class);
+//                                    intent.putExtra("godown","bioLab");
+//                                    intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+//                                    intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+//                                    intent.setFlags(Intent.FLAG_ACTIVITY_NO_HISTORY);
+//                                    startActivity(intent);
+//                                    finish();
 //                                }
-//}
+//                                else if (Request_Type.equalsIgnoreCase("edibleoil")&& getServicesByStateCode.getListResult().get(i).getServiceTypeId() == 116) {
+//                                    Intent intent = new Intent(getApplicationContext(), Godown_list.class);
+//                                    intent.putExtra("godown", "edible_oil");
+//                                    intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+//                                    intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+//                                    intent.setFlags(Intent.FLAG_ACTIVITY_NO_HISTORY);
+//                                    startActivity(intent);
+//                                    finish();
+//                                }
+////
+//
+////                                if(Request_Type.equalsIgnoreCase("special")&& getServicesByStateCode.getListResult().get(i).getServiceTypeId() == 13) {
+////                                    Intent intent = new Intent(getApplicationContext(), Godown_list.class);
+////                                    intent.putExtra("godown","pole");
+////                                    intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+////                                    intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+////                                    intent.setFlags(Intent.FLAG_ACTIVITY_NO_HISTORY);
+////                                    startActivity(intent);
+////                                    finish();
+////                                }
+//                                else{
+//                                    showDialog(Farmar_Login.this, Request_Type+" service was not available for the" + statename);
+//                                }
+////}
+//                            }
+//                    } else{
+//                            showDialog(Farmar_Login.this, Request_Type+" service was not available for the" + statename);
+//                        }
+                        boolean isRequestTypeAvailable = false;
+
+                        if (getServicesByStateCode.getListResult() != null && !getServicesByStateCode.getListResult().isEmpty()) {
+                            for (int i = 0; i < getServicesByStateCode.getListResult().size(); i++) {
+                                int serviceTypeId = getServicesByStateCode.getListResult().get(i).getServiceTypeId();
+
+                                if (Request_Type.equalsIgnoreCase("Labour Request") && serviceTypeId == 11) {
+                                    navigateToActivity(LabourRecommendationsActivity.class);
+                                    isRequestTypeAvailable = true;
+                                    break;
+                                } else if (Request_Type.equalsIgnoreCase("Fertilizer") && serviceTypeId == 12) {
+                                    navigateToGodown("fert");
+                                    isRequestTypeAvailable = true;
+                                    break;
+                                } else if (Request_Type.equalsIgnoreCase("Equipment") && serviceTypeId == 10) {
+                                    navigateToGodown("pole");
+                                    isRequestTypeAvailable = true;
+                                    break;
+                                } else if (Request_Type.equalsIgnoreCase("BioLab") && serviceTypeId == 107) {
+                                    navigateToGodown("bioLab");
+                                    isRequestTypeAvailable = true;
+                                    break;
+                                } else if (Request_Type.equalsIgnoreCase("edibleoil") && serviceTypeId == 116) {
+                                    navigateToGodown("edible_oil");
+                                    isRequestTypeAvailable = true;
+                                    break;
+                                }
                             }
-                    } else{
-                            showDialog(Farmar_Login.this, Request_Type+" service was not available for the" + statename);
+                        }
+
+                        if (!isRequestTypeAvailable) {
+                            showDialog(Farmar_Login.this, Request_Type+" service was not available for the " + statename);
                         }
                     }
+                });
+    }
+
+    private void navigateToActivity(Class<?> activityClass) {
+        Intent intent = new Intent(getApplicationContext(), activityClass);
+        intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_NO_HISTORY);
+        startActivity(intent);
+        finish();
+    }
+
+    private void navigateToGodown(String godownType) {
+        Intent intent = new Intent(getApplicationContext(), Godown_list.class);
+        intent.putExtra("godown", godownType);
+        intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_NO_HISTORY);
+        startActivity(intent);
+        finish();
+    }
 
 
-
-
-
-                });}
 
 
     @Override

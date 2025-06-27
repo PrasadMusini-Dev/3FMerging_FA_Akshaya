@@ -24,13 +24,14 @@
                 android:gravity="center"
                 android:id="@+id/request_head"
                 android:fontFamily="@font/hind_semibold"
-
+                android:text="@string/quick_pdf"
                 android:textColor="@color/white_new"
                 android:textSize="18sp" />
         </LinearLayout>
 
         <LinearLayout
             android:layout_width="match_parent"
+            android:orientation="vertical"
             android:layout_height="500dp">
 
             <WebView

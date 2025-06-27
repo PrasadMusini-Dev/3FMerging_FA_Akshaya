@@ -1,5 +1,6 @@
 package in.calibrage.AkshayaFA.Views.Activities;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
@@ -8,12 +9,16 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import android.Manifest;
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.app.Dialog;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.drawable.Animatable;
+import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
+import android.provider.Settings;
 import android.text.Editable;
 import android.text.TextUtils;
 import android.text.TextWatcher;
@@ -92,10 +97,10 @@ import rx.schedulers.Schedulers;
 
 import static android.R.layout.simple_spinner_item;
 
-public class Transport_service_questioner_farmer extends AppCompatActivity implements TypeofServiceMultiSpinner.OnMultipleItemSelectedListener,VehicleHireChargesAdapter.VehicleHireChargesAdapterListener{
+public class Transport_service_questioner_farmer extends AppCompatActivity implements TypeofServiceMultiSpinner.OnMultipleItemSelectedListener,VehicleHireChargesAdapter.VehicleHireChargesAdapterListener {
 
-   // GetPlotVillagesByFarmerCode getPlotVillagesByFarmerCode;
-   public static String TAG = "Transport_service_questioner_farmer";
+    // GetPlotVillagesByFarmerCode getPlotVillagesByFarmerCode;
+    public static String TAG = "Transport_service_questioner_farmer";
     private SpotsDialog mdilogue;
     private Subscription mSubscription;
     double amount;
@@ -116,46 +121,46 @@ public class Transport_service_questioner_farmer extends AppCompatActivity imple
     String FARMER_NAME, farmer_mobilenumber;
     int farmervillageId;
 
-    int vehicletypeid, driverforTransportationid, driverdurationTypeid,labourdurationTypeid,sourceTransportTypeid, hiringbasisid, labourTypeid, labourpaymentmodeid, companyTransportid;
+    int vehicletypeid, driverforTransportationid, driverdurationTypeid, labourdurationTypeid, sourceTransportTypeid, hiringbasisid, labourTypeid, labourpaymentmodeid, companyTransportid;
 
-    List<String>get_farmerById = new ArrayList<String>();
+    List<String> get_farmerById = new ArrayList<String>();
 
-    List<String>get_vehicleType = new ArrayList<String>();
+    List<String> get_vehicleType = new ArrayList<String>();
     List<Integer> get_vehicleType_Id = new ArrayList<Integer>();
-    List<String>get_driverType = new ArrayList<String>();
+    List<String> get_driverType = new ArrayList<String>();
     List<Integer> get_driverType_Id = new ArrayList<Integer>();
 
 
-    List<String>get_driverdurationType = new ArrayList<String>();
+    List<String> get_driverdurationType = new ArrayList<String>();
     List<Integer> get_driverdurationType_Id = new ArrayList<Integer>();
 
-    List<String>get_labourdurationType = new ArrayList<String>();
+    List<String> get_labourdurationType = new ArrayList<String>();
     List<Integer> get_labourdurationType_Id = new ArrayList<Integer>();
 
 
-    List<String>get_sourceTransportType = new ArrayList<String>();
+    List<String> get_sourceTransportType = new ArrayList<String>();
     List<Integer> get_sourceTransportType_Id = new ArrayList<Integer>();
 
-    List<String>get_hiringbasisType = new ArrayList<String>();
+    List<String> get_hiringbasisType = new ArrayList<String>();
     List<Integer> get_hiringbasisType_Id = new ArrayList<Integer>();
 
-    List<String>get_labourType = new ArrayList<String>();
+    List<String> get_labourType = new ArrayList<String>();
     List<Integer> get_labourType_Id = new ArrayList<Integer>();
 
-    List<String>get_labourpaymentType = new ArrayList<String>();
+    List<String> get_labourpaymentType = new ArrayList<String>();
     List<Integer> get_labourpaymentType_Id = new ArrayList<Integer>();
 
-    List<String>get_comapanyTransportType = new ArrayList<String>();
+    List<String> get_comapanyTransportType = new ArrayList<String>();
     List<Integer> get_comapanyTransportType_Id = new ArrayList<Integer>();
 
-    List<String>get_typeofService = new ArrayList<String>();
+    List<String> get_typeofService = new ArrayList<String>();
     List<Integer> get_typeofService_Id = new ArrayList<Integer>();
     List<String> selected_servicestype = new ArrayList<String>();
 
 
     private ArrayList<farmer> arrayList = new ArrayList<>();
 
-    String contactName,phoneNumber,Farmername,Farmernamewithcode;
+    String contactName, phoneNumber, Farmername, Farmernamewithcode;
 
 
     AutoCompleteTextView et_search;
@@ -165,29 +170,29 @@ public class Transport_service_questioner_farmer extends AppCompatActivity imple
             labourchargespaymentamount, puddlingPayment;
     private ImageView searchclear;
     Button Qr_scan, addmorevehicle, submit;
-    private int MY_PERMISSIONS_REQUEST_CAMERA = 1;
-    Spinner ownvehicle, vehicleType,driverfortransportation,driverpaymentamountper,vehiclecurrentlyonRent, willingtorent, howfarmertransportfromffbtofacotry,hiringbasis, labourType,
-    labouramountper, labourChargepaymentmode, hireTractors, puddlingpaymentper, intrestedintakingcompanytransport, aboutakshyaapp;
+    private static final int MY_PERMISSIONS_REQUEST_CAMERA = 100;
+    Spinner ownvehicle, vehicleType, driverfortransportation, driverpaymentamountper, vehiclecurrentlyonRent, willingtorent, howfarmertransportfromffbtofacotry, hiringbasis, labourType,
+            labouramountper, labourChargepaymentmode, hireTractors, puddlingpaymentper, intrestedintakingcompanytransport, aboutakshyaapp;
 
     TypeofServiceMultiSpinner typeofservice;
     LinearLayout typeofserivelyt;
     private ArrayList<Vehicletype> vehicletypelist = new ArrayList<>();
 
 
-//    labouramountper, intrestedintakingcompanytransport, aboutakshyaapp;
+    //    labouramountper, intrestedintakingcompanytransport, aboutakshyaapp;
     List<String> list = new ArrayList<String>();
-    String selectedownvehicle, selectedvehicleType,selecteddriverfortransportation,selecteddriverpaymentamountper,selectedvehiclecurrentlyonRent, selectedwillingtorent, selectedhowfarmertransportfromffbtofacotry,
-            selectedhiringbasis, selectedlabourType, selectedlabouramountper, selectedlabourChargepaymentmode, selectedhireTractors,selectedpuddlingpaymentper, selectedintrestedintakingcompanytransport, selectedaboutakshyaapp,
+    String selectedownvehicle, selectedvehicleType, selecteddriverfortransportation, selecteddriverpaymentamountper, selectedvehiclecurrentlyonRent, selectedwillingtorent, selectedhowfarmertransportfromffbtofacotry,
+            selectedhiringbasis, selectedlabourType, selectedlabouramountper, selectedlabourChargepaymentmode, selectedhireTractors, selectedpuddlingpaymentper, selectedintrestedintakingcompanytransport, selectedaboutakshyaapp,
             selectedtypeofservice;
 
     LinearLayout haveownvehiclelyt, donthaveownvehiclelyt, contractLabour;
 
-   /* EditText pvillagename, p2wdestination1, p2wdestination2, p4wdestination1, p4wdestination2, pvandestination1, pvandestination2, pautodestination1,pautodestination2, pbullockdestination1,
-            pbullockdestination2, pothersdestination1, pothersdestination2;
+    /* EditText pvillagename, p2wdestination1, p2wdestination2, p4wdestination1, p4wdestination2, pvandestination1, pvandestination2, pautodestination1,pautodestination2, pbullockdestination1,
+             pbullockdestination2, pothersdestination1, pothersdestination2;
 
-    EditText lvillagename, l2wdestination1, l2wdestination2, l4wdestination1, l4wdestination2, lvandestination1, lvandestination2, lautodestination1,lautodestination2, lbullockdestination1,
-            lbullockdestination2, lothersdestination1, lothersdestination2;*/
-    ArrayList<Vehicle> vehicle_arrayList=new ArrayList<Vehicle>();
+     EditText lvillagename, l2wdestination1, l2wdestination2, l4wdestination1, l4wdestination2, lvandestination1, lvandestination2, lautodestination1,lautodestination2, lbullockdestination1,
+             lbullockdestination2, lothersdestination1, lothersdestination2;*/
+    ArrayList<Vehicle> vehicle_arrayList = new ArrayList<Vehicle>();
     RecyclerView adddatarecycleview;
 
     private LinearLayoutManager linearLayoutManager;
@@ -221,29 +226,29 @@ public class Transport_service_questioner_farmer extends AppCompatActivity imple
                 .setTheme(R.style.Custom)
                 .build();
 
-        searchclear =  findViewById(R.id.iv_clear);
-        et_search = findViewById( R.id.et_search);
+        searchclear = findViewById(R.id.iv_clear);
+        et_search = findViewById(R.id.et_search);
         Qr_scan = (Button) findViewById(R.id.btn_qrscan1);
-        othervehicletype = findViewById( R.id.othertypevehicle);
+        othervehicletype = findViewById(R.id.othertypevehicle);
         othersourceoftransport = findViewById(R.id.no_othertypevehicle);
-        vehicleownerName= findViewById(R.id.hirevehicleownername);
-        vehicleowneraddress= findViewById(R.id.hirevehicleowneraddress);
-        vehicleownermobilenumber= findViewById(R.id.hirevehicleownermobileNumber);
-        facinganyproblem =  findViewById(R.id.problemfacing);
+        vehicleownerName = findViewById(R.id.hirevehicleownername);
+        vehicleowneraddress = findViewById(R.id.hirevehicleowneraddress);
+        vehicleownermobilenumber = findViewById(R.id.hirevehicleownermobileNumber);
+        facinganyproblem = findViewById(R.id.problemfacing);
         suggestions = findViewById(R.id.suggestions_et);
         otherservice = findViewById(R.id.needanyotherservices_et);
         otherlabourpaymentmode = findViewById(R.id.othertypelabourchargepaymentmode);
         addmorevehicle = findViewById(R.id.addmorevehicles);
         paymentamount = findViewById(R.id.paymentamount);
         labourchargespaymentamount = findViewById(R.id.labourchargespaymentamount);
-        submit =  findViewById(R.id.submit);
+        submit = findViewById(R.id.submit);
 
         ownvehicle = findViewById(R.id.own_vehicle);
         vehicleType = findViewById(R.id.typeofvehicle);
-        driverfortransportation =  findViewById(R.id.driving);
-        driverpaymentamountper =  findViewById(R.id.paymentper);
-        vehiclecurrentlyonRent =  findViewById(R.id.vehiclestatus);
-        willingtorent =  findViewById(R.id.willingtoRent);
+        driverfortransportation = findViewById(R.id.driving);
+        driverpaymentamountper = findViewById(R.id.paymentper);
+        vehiclecurrentlyonRent = findViewById(R.id.vehiclestatus);
+        willingtorent = findViewById(R.id.willingtoRent);
         howfarmertransportfromffbtofacotry = findViewById(R.id.farmertransport);
         //hiringbasis = findViewById(R.id.hiringbasis);
         labourType = findViewById(R.id.typeofLabour);
@@ -255,7 +260,7 @@ public class Transport_service_questioner_farmer extends AppCompatActivity imple
         typeofservice = findViewById(R.id.typeofservice);
 
         haveownvehiclelyt = findViewById(R.id.haveownvehicle);
-        donthaveownvehiclelyt= findViewById(R.id.donthaveownvehicle);
+        donthaveownvehiclelyt = findViewById(R.id.donthaveownvehicle);
         contractLabour = findViewById(R.id.clabourchargeslayout);
         typeofserivelyt = findViewById(R.id.typeofserivelyt);
 
@@ -307,17 +312,16 @@ public class Transport_service_questioner_farmer extends AppCompatActivity imple
                 et_search.setText(userAdapter.getItemNameAtPosition(position));
                 et_search.setSelection(et_search.getText().toString().trim().length());
 
-                FarmerCode   = et_search.getText().toString().trim();
+                FarmerCode = et_search.getText().toString().trim();
                 FARMER_NAME = userAdapter.getItemfarmerNameAtPosition(position);
                 FARMER_NAME = userAdapter.getItemfarmerNameAtPosition(position);
                 farmer_mobilenumber = userAdapter.getItemfarmerMobileNumberAtPosition(position);
                 farmervillageId = userAdapter.getItemfarmerVillageAtPosition(position);
 
 
-
                 get3finfo(FarmerCode);
 
-                Log.e("===>farmercode1999===",FarmerCode);
+                Log.e("===>farmercode1999===", FarmerCode);
             }
         });
 
@@ -345,22 +349,64 @@ public class Transport_service_questioner_farmer extends AppCompatActivity imple
 
             }
         });
-
         Qr_scan.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-
                 if (ContextCompat.checkSelfPermission(Transport_service_questioner_farmer.this,
                         Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
+                    // Permission already granted, start QR Scanner activity
                     startActivity(new Intent(Transport_service_questioner_farmer.this, QRScanner_Activity.class));
-
                 } else {
-                    ActivityCompat.requestPermissions((Transport_service_questioner_farmer) Transport_service_questioner_farmer.this,
+                    // Request camera permission
+                    ActivityCompat.requestPermissions(Transport_service_questioner_farmer.this,
                             new String[]{Manifest.permission.CAMERA}, MY_PERMISSIONS_REQUEST_CAMERA);
                 }
             }
-
         });
+    }
+
+    // Handle permission result
+    @Override
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == MY_PERMISSIONS_REQUEST_CAMERA) {
+            if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                // Permission granted, start QR Scanner
+                startActivity(new Intent(Transport_service_questioner_farmer.this, QRScanner_Activity.class));
+            } else {
+                // Permission denied, check if user selected "Don't ask again"
+                if (!ActivityCompat.shouldShowRequestPermissionRationale(this, Manifest.permission.CAMERA)) {
+                    // User selected "Don't ask again", show settings dialog
+                    showSettingsDialog();
+                } else {
+                    // User just denied, show a message
+                    Toast.makeText(this, "Camera permission is required to scan QR codes.", Toast.LENGTH_LONG).show();
+                }
+            }
+        }
+    
+
+// Handle permission result
+
+// Show a dialog directing the user to app settings
+      
+
+//
+//        Qr_scan.setOnClickListener(new View.OnClickListener() {
+//            @Override
+//            public void onClick(View view) {
+//
+//                if (ContextCompat.checkSelfPermission(Transport_service_questioner_farmer.this,
+//                        Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
+//                    startActivity(new Intent(Transport_service_questioner_farmer.this, QRScanner_Activity.class));
+//
+//                } else {
+//                    ActivityCompat.requestPermissions((Transport_service_questioner_farmer) Transport_service_questioner_farmer.this,
+//                            new String[]{Manifest.permission.CAMERA}, MY_PERMISSIONS_REQUEST_CAMERA);
+//                }
+//            }
+//
+//        });
 
         addmorevehicle.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -603,6 +649,30 @@ public class Transport_service_questioner_farmer extends AppCompatActivity imple
             }
         });
 
+    }
+
+    // Show a dialog directing the user to app settings
+    private void showSettingsDialog() {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setTitle("Permission Required")
+                .setMessage("Camera permission is needed to scan QR codes. Please enable it in Settings.")
+                .setPositiveButton("Go to Settings", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        dialog.dismiss();
+                        Intent intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                                Uri.fromParts("package", getPackageName(), null));
+                        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                        startActivity(intent);
+                    }
+                })
+                .setNegativeButton("Cancel", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        dialog.dismiss();
+                    }
+                })
+                .show();
     }
 
     private void fetchContacts() {
