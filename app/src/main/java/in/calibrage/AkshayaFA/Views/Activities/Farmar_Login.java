@@ -28,6 +28,8 @@ import dmax.dialog.SpotsDialog;
 import in.calibrage.AkshayaFA.Model.FarmerOtpResponceModel;
 import in.calibrage.AkshayaFA.Model.FarmerResponceModel;
 import in.calibrage.AkshayaFA.Model.GetServicesByStateCode;
+import in.calibrage.AkshayaFA.Model.QuickPaySubscriptionModel;
+import in.calibrage.AkshayaFA.Model.QuickPaySubscriptionResponse;
 import in.calibrage.AkshayaFA.R;
 import in.calibrage.AkshayaFA.common.BaseActivity;
 import in.calibrage.AkshayaFA.common.Constants;
@@ -42,6 +44,8 @@ import rx.android.schedulers.AndroidSchedulers;
 import rx.schedulers.Schedulers;
 
 import static in.calibrage.AkshayaFA.common.CommonUtil.updateResources;
+
+import com.google.gson.JsonObject;
 
 public class Farmar_Login extends BaseActivity {
     private static final String TAG = LoginActivity.class.getSimpleName();
@@ -105,7 +109,8 @@ public class Farmar_Login extends BaseActivity {
                     if (isOnline()) {
                         if (Request_Type.equalsIgnoreCase("special") || Request_Type.equalsIgnoreCase("Labour Request") ||
                                 Request_Type.equalsIgnoreCase("Collection") || Request_Type.equalsIgnoreCase("Fertilizer") || Request_Type.equalsIgnoreCase("edibleoil") ||
-                                Request_Type.equalsIgnoreCase("Equipment")|| Request_Type.equalsIgnoreCase("BioLab")
+                                Request_Type.equalsIgnoreCase("Equipment")|| Request_Type.equalsIgnoreCase("BioLab") ||  Request_Type.equalsIgnoreCase("Vendor transport Request")
+
                         ) {
 
                             specialmethod();
@@ -457,6 +462,22 @@ public class Farmar_Login extends BaseActivity {
                                     isRequestTypeAvailable = true;
                                     break;
                                 }
+                                else  if (Request_Type.equalsIgnoreCase("Vendor transport Request") && serviceTypeId == 119) {
+                                    navigateToActivity(FarmerActiveplots.class);
+                                    isRequestTypeAvailable = true;
+                                    break;
+                                }
+//                                if (Request_Type.contains("QuickPay") && serviceTypeId == 13) {
+//                                    checkFarmerQuickPayStatus("APWGBDAB00010001"); // Replace with real farmer code
+//                                    isRequestTypeAvailable = true;
+//                                    break;
+//                                }
+
+//                                if (Request_Type.contains("QuickPay") && serviceTypeId == 13) {
+//                                    navigateToActivity(ChooseQuickpayoption.class);
+//                                    isRequestTypeAvailable = true;
+//                                    break;
+//                                }
                             }
                         }
 
@@ -466,6 +487,7 @@ public class Farmar_Login extends BaseActivity {
                     }
                 });
     }
+
 
     private void navigateToActivity(Class<?> activityClass) {
         Intent intent = new Intent(getApplicationContext(), activityClass);

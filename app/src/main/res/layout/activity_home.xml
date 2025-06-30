@@ -535,6 +535,35 @@
                             android:text="@string/edibleoil" />
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/vendor_trans_button"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_margin="3dp"
+                    android:layout_weight="0.5"
+                    android:elevation="8dp"
+
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    app:cardCornerRadius="6dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:orientation="vertical">
+
+                        <ImageView
+                            style="@style/Common_image"
+                            android:src="@drawable/transport_new" />
+
+                        <TextView
+                            style="@style/Common_textView"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/transportservice" />
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
 
 <!--                <androidx.cardview.widget.CardView-->
 <!--                    android:id="@+id/trans_button"-->

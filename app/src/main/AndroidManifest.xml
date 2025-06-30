@@ -3,8 +3,8 @@
     xmlns:tools="http://schemas.android.com/tools"
     package="in.calibrage.AkshayaFA"
     android:versionCode="24"
-    android:versionName="24.0"> <!--7th march 2024-->
-
+    android:versionName="24.0">
+    <!-- 7th march 2024 -->
     <uses-feature android:name="android.hardware.camera.autofocus" />
     <uses-feature
         android:name="android.hardware.camera"
@@ -18,7 +18,7 @@
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.STORAGE" />
-    <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 
     <application
         android:allowBackup="false"
@@ -30,6 +30,27 @@
         android:theme="@style/AppTheme"
         android:usesCleartextTraffic="true"
         tools:replace="android:allowBackup">
+        <activity
+            android:name=".Views.Activities.MembershipDetailsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".Views.Activities.ActiveMemberActivity"
+            android:exported="false" />
+        <activity
+            android:name=".Views.Activities.MembershipPlanActivity"
+            android:exported="false" />
+        <activity
+            android:name=".Views.Activities.QuickpayPlans"
+            android:exported="false" />
+        <activity
+            android:name=".Views.Activities.ChooseQuickpayoption"
+            android:exported="false" />
+        <activity
+            android:name=".Views.Activities.vendor_transport_Activity"
+            android:exported="false" />
+        <activity
+            android:name=".Views.Activities.FarmerActiveplots"
+            android:exported="false" />
         <activity
             android:name=".Views.Activities.EdibleOilsubmitscreen"
             android:exported="false" />
@@ -142,6 +163,7 @@
             android:screenOrientation="portrait" />
         <activity
             android:name=".Views.SplashActivity"
+            android:exported="true"
             android:screenOrientation="portrait">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

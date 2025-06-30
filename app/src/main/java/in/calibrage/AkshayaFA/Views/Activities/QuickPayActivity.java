@@ -350,7 +350,7 @@ public class QuickPayActivity extends BaseActivity implements QuickPayDataAdapte
                             e.printStackTrace();
                         }
                         mdilogue.dismiss();
-                        //   showDialog(QuickPayActivity.this, getString(R.string.server_error));
+                    showDialog(QuickPayActivity.this, getString(R.string.server_error));
                     }
 
                     @Override

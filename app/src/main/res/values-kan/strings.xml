@@ -637,6 +637,12 @@
     <string name="edibleoil">వంట నునె</string>
     <string name="success_edible">వంట నునె అభ్యర్థన విజయవంతంగా సమర్పించబడింది</string>
     <string name="Categorytype">Category Type</string>
+    <string name="enterquantity">Please Enter Expected Quantity</string>
+    <string name="success_vendortrans">Vendor transport Request Submitted Successfully</string>
+    <string name="selectedplanname">Paln Name</string>
+    <string name="validitydays">validity Days</string>
+    <string name="cost">Cost (MT)</string>
+    <string name="success_sub">Subscription Added Successfully</string>
 
     <!-- we need to use video ids instead of video link -->
     <string-array name="switch_tabs">

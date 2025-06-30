@@ -31,7 +31,8 @@ import in.calibrage.AkshayaFA.localData.SharedPrefsData;
 import static in.calibrage.AkshayaFA.common.CommonUtil.updateResources;
 
 public class HomeActivity extends AppCompatActivity {
-CardView Labour,pole,fertilizer,loan,visit,quickpay,collections,payments,crop,special_button,vendorservy_button,farmerservey_button, bioLab,trans_button,edibleoil_button;
+CardView Labour,pole,fertilizer,loan,visit,quickpay,collections,payments,crop,special_button,vendorservy_button,
+        farmerservey_button, bioLab,trans_button,edibleoil_button,vendor_trans_button;
 ImageView logout,ic_request;
 TextView dialogMessage;
     boolean doubleBackToExitPressedOnce = false;
@@ -76,6 +77,7 @@ TextView dialogMessage;
         bioLab=findViewById(R.id.bioLab_button);
         trans_button=findViewById( R.id.trans_button);
         edibleoil_button=findViewById( R.id.edibleoil_button);
+        vendor_trans_button = findViewById(R.id.vendor_trans_button);
        // special_payl = findViewById(R.id.special_payl);
         //spe_border = findViewById(R.id.spe_border);
 
@@ -131,7 +133,16 @@ TextView dialogMessage;
                 
             }
         });
+        vendor_trans_button.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(HomeActivity.this, Farmar_Login.class);
+                intent.putExtra("RequestType","Vendor transport Request");
+                startActivity(intent);
 
+
+            }
+        });
 
         pole.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -303,27 +314,28 @@ TextView dialogMessage;
         return true;
     }
     @Override
-    public boolean onOptionsItemSelected(MenuItem item) {
-      //  Toast.makeText(this, "Selected Item: " +item.getTitle(), Toast.LENGTH_SHORT).show();
-        switch (item.getItemId()) {
-            case R.id.nav_logout:
-                logOutDialog();
-                return true;
-            case R.id.My_request:
-                Intent intent = new Intent(HomeActivity.this, myRequest_Activity.class);
-                startActivity(intent);
-                return true;
-            case R.id.languageTitle:
 
-                selectLanguage();
-                return true;
-            case R.id.nav_farmer_logout:
-                logOutDialog_farmer();
-                return true;
-            default:
-                return super.onOptionsItemSelected(item);
+    public boolean onOptionsItemSelected(MenuItem item) {
+        int itemId = item.getItemId();
+
+        if (itemId == R.id.nav_logout) {
+            logOutDialog();
+            return true;
+        } else if (itemId == R.id.My_request) {
+            Intent intent = new Intent(HomeActivity.this, myRequest_Activity.class);
+            startActivity(intent);
+            return true;
+        } else if (itemId == R.id.languageTitle) {
+            selectLanguage();
+            return true;
+        } else if (itemId == R.id.nav_farmer_logout) {
+            logOutDialog_farmer();
+            return true;
+        } else {
+            return super.onOptionsItemSelected(item);
         }
     }
+
 
     private void logOutDialog_farmer() {
 

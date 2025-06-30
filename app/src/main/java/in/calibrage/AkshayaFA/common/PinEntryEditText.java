@@ -273,9 +273,9 @@ public class PinEntryEditText extends AppCompatEditText {
 
         TypedValue outValue = new TypedValue();
 
-        context.getTheme().resolveAttribute(R.attr.colorControlActivated,
-
-                outValue, true);
+//        context.getTheme().resolveAttribute(R.attr.colorControlActivated,
+//
+//                outValue, true);
 
         int colorSelected = outValue.data;
 

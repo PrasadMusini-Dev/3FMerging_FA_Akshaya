@@ -7,6 +7,7 @@ import in.calibrage.AkshayaFA.Adapter.PaymentResponseModel;
 import in.calibrage.AkshayaFA.Model.ActiveGodownsModel;
 import in.calibrage.AkshayaFA.Model.AddFarmerTransportationResponse;
 import in.calibrage.AkshayaFA.Model.AddQuickPayOTP;
+import in.calibrage.AkshayaFA.Model.BaseResponse;
 import in.calibrage.AkshayaFA.Model.CollectionResponceModel;
 import in.calibrage.AkshayaFA.Model.Costconfigres;
 import in.calibrage.AkshayaFA.Model.FarmerOtpResponceModel;
@@ -48,10 +49,13 @@ import in.calibrage.AkshayaFA.Model.Labourservicetype;
 import in.calibrage.AkshayaFA.Model.LoanResponse;
 import in.calibrage.AkshayaFA.Model.LobourResponse;
 import in.calibrage.AkshayaFA.Model.LoginResponse;
+import in.calibrage.AkshayaFA.Model.MembershipPlan;
+import in.calibrage.AkshayaFA.Model.MembershipResponse;
 import in.calibrage.AkshayaFA.Model.PaymentsType;
 import in.calibrage.AkshayaFA.Model.QuickPayModel;
 import in.calibrage.AkshayaFA.Model.QuickPayOTPres;
 import in.calibrage.AkshayaFA.Model.QuickPayResponce;
+import in.calibrage.AkshayaFA.Model.QuickPaySubscriptionResponse;
 import in.calibrage.AkshayaFA.Model.QuickpayBlockdateResponse;
 import in.calibrage.AkshayaFA.Model.RaiseRequest;
 import in.calibrage.AkshayaFA.Model.RecomPlotcodes;
@@ -159,6 +163,11 @@ public interface ApiService {
     @GET
     Observable<resGet3FInfo> get3finfo(@Url String url);
 
+
+    @GET
+    Observable<MembershipResponse> getmembershipresponse(@Url String url);
+
+
     @GET
     Observable<GetVisitRequestRepository> getimages(@Url String url);
 //
@@ -185,7 +194,8 @@ public interface ApiService {
 //
     @POST(APIConstantURL.post_labour)
     Observable<LobourResponse> postLabour(@Body JsonObject data);
-
+    @POST(APIConstantURL.post_vendortrans)
+    Observable<LobourResponse> postvendorLatrans(@Body JsonObject data);
     @POST(APIConstantURL.Post_Loan)
     Observable<LoanResponse> postLoan(@Body JsonObject data);
 
@@ -337,4 +347,13 @@ public interface ApiService {
 
     @GET
     Observable<FertilizerSubCategories> getfertilizercategory(@Url String url);
+
+    @POST(APIConstantURL.AddFarmerQuickPaySubscription)
+    Observable<BaseResponse> addFarmerQuickPaySubscription(@Body JsonObject data);
+
+//    @POST("3FAkshaya/API/api/QuickPayMembership/GetFarmerQuickPaySubscription")
+//    Observable<QuickPaySubscriptionResponse> checkQuickPaySubscription(@Body QuickPayCheckRequest request);
+
+    @POST(APIConstantURL.checkQuickPaySubscription)
+    Observable<QuickPaySubscriptionResponse> checkQuickPaySubscription(@Body JsonObject data);
 }

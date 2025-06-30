@@ -25,6 +25,7 @@ public static  final String LOCAL_URL="http://182.18.157.215/3FAkshaya/API/api/"
     String GetLabourServicetype = "Farmer/GetServicesByPlotCode/";
     String CostConfig ="CostConfig/";
     String post_labour = "LabourRequest/AddLabourRequestHeader";
+    String post_vendortrans = "VendorTransportRequest/AddVendorTransportRequest";
     String Post_Loan = " RequestHeader/AddRequestHeader";
     String labour_amount = "LabourServiceCost/GetLabourServiceCostCalculation";
     String GetUnPayedCollectionsByFarmerCode ="Farmer/GetUnPayedCollectionsByFarmerCode/";
@@ -93,4 +94,7 @@ public static  final String LOCAL_URL="http://182.18.157.215/3FAkshaya/API/api/"
     String GetClusters = "User/GetClustersByUserId/";
     String AddTransportRequest = "AddTransportRequest";
     String GetFertilizerSubCategories = "Categories/GetCategoriesByParentCategory/1";
+    String GetQuickPayMembershipPlans = "QuickPayMembership/GetQuickPayMembershipPlans/null";
+    String AddFarmerQuickPaySubscription = "QuickPayMembership/AddFarmerQuickPaySubscription";
+    String checkQuickPaySubscription ="QuickPayMembership/GetFarmerQuickPaySubscription";
 }

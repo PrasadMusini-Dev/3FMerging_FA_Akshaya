@@ -61,7 +61,7 @@ import in.calibrage.AkshayaFA.R;
 import in.calibrage.AkshayaFA.common.BaseActivity;
 import in.calibrage.AkshayaFA.common.CommonUtil;
 import in.calibrage.AkshayaFA.common.PinEntryEditText;
-import in.calibrage.AkshayaFA.common.SignatureView;
+
 import in.calibrage.AkshayaFA.localData.SharedPrefsData;
 import in.calibrage.AkshayaFA.service.APIConstantURL;
 import in.calibrage.AkshayaFA.service.ApiService;
@@ -91,7 +91,7 @@ public class Special_Fee extends BaseActivity {
     Bitmap dest;
     Button save;
     private boolean isSignatured = false;
-    SignatureView signatureView;
+  //  SignatureView signatureView;
     String path;
     List<String> ids_list = new ArrayList<>();
     List<String> dates_list = new ArrayList<>();
@@ -160,7 +160,7 @@ public class Special_Fee extends BaseActivity {
 
 
         backImg = (ImageView) findViewById(R.id.back);
-        signatureView = (SignatureView) findViewById(R.id.signature_view);
+       // signatureView = (SignatureView) findViewById(R.id.signature_view);
         Click_here = (TextView) findViewById(R.id.clear);
         save = (Button) findViewById(R.id.save);
         ffbCostTxt = (TextView) findViewById(R.id.tvtext_item_five);

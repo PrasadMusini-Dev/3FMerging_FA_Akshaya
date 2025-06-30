@@ -161,21 +161,21 @@
                     </LinearLayout>
 
 
-                    <in.calibrage.AkshayaFA.common.SignatureView
-                        xmlns:sign="http://schemas.android.com/apk/res-auto"
-                        android:id="@+id/signature_view"
-                        android:visibility="gone"
-                        android:layout_width="match_parent"
-                        android:layout_height="80dp"
-                        android:layout_marginLeft="@dimen/margin_10"
-                        android:layout_marginRight="@dimen/margin_10"
-                        android:layout_weight="1"
-                        android:background="@drawable/spinner_bg"
-                        sign:backgroundColor="#ffffff"
-                        sign:enableSignature="true"
-                        sign:penColor="#000000"
+<!--                    <in.calibrage.AkshayaFA.common.SignatureView-->
+<!--                        xmlns:sign="http://schemas.android.com/apk/res-auto"-->
+<!--                        android:id="@+id/signature_view"-->
+<!--                        android:visibility="gone"-->
+<!--                        android:layout_width="match_parent"-->
+<!--                        android:layout_height="80dp"-->
+<!--                        android:layout_marginLeft="@dimen/margin_10"-->
+<!--                        android:layout_marginRight="@dimen/margin_10"-->
+<!--                        android:layout_weight="1"-->
+<!--                        android:background="@drawable/spinner_bg"-->
+<!--                        sign:backgroundColor="#ffffff"-->
+<!--                        sign:enableSignature="true"-->
+<!--                        sign:penColor="#000000"-->
 
-                        sign:penSize="5dp" />
+<!--                        sign:penSize="5dp" />-->
                 </LinearLayout>
 
                 <!--        <LinearLayout-->

@@ -1104,8 +1104,14 @@
     <string name="endusermsgnew">An Error occured while raising a fertilizer request</string>
     <string name="edibleoil">Edible Oil</string>
     <string name="Categorytype">Category Type</string>
-    <string name="imdpayment">Immediate Payment</string>
 
+    <string name="success_vendortrans">Vendor transport Request Submitted Successfully</string>
+    <string name="imdpayment">Immediate Payment</string>
+    <string name="enterquantity">Please Enter Expected Quantity</string>
+    <string name="selectedplanname">Paln Name</string>
+    <string name="validitydays">validity Days</string>
+    <string name="cost">Cost (MT)</string>
+    <string name="success_sub">Subscription Added Successfully</string>
     <string-array name="switch_tabs">
 
         <item>@string/fertgodown</item>

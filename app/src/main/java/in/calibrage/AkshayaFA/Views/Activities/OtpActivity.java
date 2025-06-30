@@ -27,6 +27,8 @@ import dmax.dialog.SpotsDialog;
 import in.calibrage.AkshayaFA.Model.FarmerOtpResponceModel;
 import in.calibrage.AkshayaFA.Model.FarmerResponceModel;
 import in.calibrage.AkshayaFA.Model.GetServicesByStateCode;
+import in.calibrage.AkshayaFA.Model.QuickPaySubscriptionModel;
+import in.calibrage.AkshayaFA.Model.QuickPaySubscriptionResponse;
 import in.calibrage.AkshayaFA.R;
 import in.calibrage.AkshayaFA.common.BaseActivity;
 import in.calibrage.AkshayaFA.common.Constants;
@@ -42,6 +44,8 @@ import rx.android.schedulers.AndroidSchedulers;
 import rx.schedulers.Schedulers;
 
 import static in.calibrage.AkshayaFA.common.CommonUtil.updateResources;
+
+import com.google.gson.JsonObject;
 
 public class OtpActivity extends BaseActivity {
     public static final String TAG = OtpActivity.class.getSimpleName();
@@ -221,7 +225,7 @@ public class OtpActivity extends BaseActivity {
                             e.printStackTrace();
                         }
                         mdilogue.dismiss();
-                        showDialog(OtpActivity.this, getString(R.string.server_error));
+                      //  showDialog(OtpActivity.this, getString(R.string.server_error));
                     }
 
                     @Override
@@ -312,7 +316,7 @@ public class OtpActivity extends BaseActivity {
                                 e1.printStackTrace();
                             }
                         }
-                        showDialog(OtpActivity.this, getString(R.string.server_error));
+                      //  showDialog(OtpActivity.this, getString(R.string.server_error));
                     }
 
                     @Override
@@ -323,12 +327,18 @@ public class OtpActivity extends BaseActivity {
                         if (getServicesByStateCode.getListResult() != null && !getServicesByStateCode.getListResult().isEmpty()) {
                             for (int i = 0; i < getServicesByStateCode.getListResult().size(); i++) {
                                 int serviceTypeId = getServicesByStateCode.getListResult().get(i).getServiceTypeId();
-
+//                                if (Request_Type.contains("QuickPay") && serviceTypeId == 13) {
+//                                    checkFarmerQuickPayStatus(Farmer_code); // Replace with real farmer code
+//                                    isRequestTypeAvailable = true;
+//                                    break;
+//                                }
                                 if (Requested_type.contains("QuickPay") && serviceTypeId == 13) {
-                                    navigateToActivity(QuickPayActivity.class);
+                                  //  navigateToActivity(QuickPayActivity.class);
+                                    checkFarmerQuickPayStatus(Farmer_code);
                                     isRequestTypeAvailable = true;
                                     break;
-                                } else if (Requested_type.contains("Visit") && serviceTypeId == 14) {
+                                }
+                                else if (Requested_type.contains("Visit") && serviceTypeId == 14) {
                                     navigateToActivity(RequestVisitActivity.class);
                                     isRequestTypeAvailable = true;
                                     break;
@@ -352,6 +362,49 @@ public class OtpActivity extends BaseActivity {
                 });
     }
 
+
+    private void checkFarmerQuickPayStatus(String farmerCode) {
+        mdilogue.show();
+
+        JsonObject requestObj = new JsonObject();
+        requestObj.addProperty("farmerCode", farmerCode);
+        requestObj.add("fromDate", null);
+        requestObj.add("toDate", null);
+
+        ApiService service = ServiceFactory.createRetrofitService(this, ApiService.class);
+        mSubscription = service.checkQuickPaySubscription(requestObj)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(new Subscriber<QuickPaySubscriptionResponse>() {
+                    @Override
+                    public void onCompleted() {
+                        mdilogue.dismiss();
+                    }
+
+                    @Override
+                    public void onError(Throwable e) {
+                        mdilogue.dismiss();
+                        navigateToActivity2(ChooseQuickpayoption.class,farmerCode); // fallback
+                    }
+
+                    @Override
+                    public void onNext(QuickPaySubscriptionResponse response) {
+                        mdilogue.dismiss();
+                        if (response.isSuccess && response.listResult != null && !response.listResult.isEmpty()) {
+                            QuickPaySubscriptionModel model = response.listResult.get(0);
+                            if (model.isActive) {
+                                navigateToActivity2(ActiveMemberActivity.class, farmerCode);
+
+                            } else {
+                                navigateToActivity2(ChooseQuickpayoption.class,farmerCode);
+                            }
+                        } else {
+                            navigateToActivity2(ChooseQuickpayoption.class,farmerCode);
+                        }
+                    }
+                });
+    }
+
     // Helper function to launch an activity
     private void navigateToActivity(Class<?> activityClass) {
         Intent intent = new Intent(getApplicationContext(), activityClass);
@@ -360,12 +413,18 @@ public class OtpActivity extends BaseActivity {
         finish();
     }
 
+    private void navigateToActivity2(Class<?> cls, String farmerCode) {
+        Intent intent = new Intent(this, cls);
+        intent.putExtra("farmerCode", farmerCode);
+        startActivity(intent);
+    }
 
 
 
     @Override
     public void onBackPressed() {
 
+        super.onBackPressed();
         Intent intent = new Intent(Intent.ACTION_MAIN);
         intent.addCategory(Intent.CATEGORY_HOME);
         intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);//***Change Here***
