@@ -64,13 +64,12 @@
 
             <TableRow>
                 <TextView
-                    android:text="Plan Name"
+                    android:text="Plan Name                   "
                     android:textColor="@color/white"
                     android:textSize="18sp"
                     android:layout_marginEnd="18dp"/>
                 <TextView
                     android:text=":"
-                    android:layout_marginEnd="10dp"
                     android:textColor="@color/white"
                     android:textSize="18sp" />
                 <TextView
@@ -82,7 +81,7 @@
 
             <TableRow>
                 <TextView
-                    android:text="Validity"
+                    android:text="Validity                   "
                     android:textColor="@color/white"
                     android:textSize="18sp" />
                 <TextView
@@ -98,7 +97,7 @@
 
             <TableRow>
                 <TextView
-                    android:text="Cost/MT"
+                    android:text="Cost/MT                   "
                     android:textColor="@color/white"
                     android:textSize="18sp" />
                 <TextView
@@ -114,7 +113,7 @@
 
             <TableRow>
                 <TextView
-                    android:text="Expires On"
+                    android:text="Expires On                   "
                     android:textColor="@color/white"
                     android:textSize="18sp" />
                 <TextView
@@ -130,7 +129,7 @@
 
             <TableRow>
                 <TextView
-                    android:text="Farmer"
+                    android:text="Farmer                   "
                     android:textColor="@color/white"
                     android:textSize="18sp" />
                 <TextView
@@ -146,7 +145,7 @@
 
             <TableRow>
                 <TextView
-                    android:text="Phone"
+                    android:text="Phone                   "
                     android:textColor="@color/white"
                     android:textSize="18sp" />
                 <TextView

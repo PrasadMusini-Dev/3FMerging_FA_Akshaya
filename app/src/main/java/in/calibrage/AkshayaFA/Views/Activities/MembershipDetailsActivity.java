@@ -38,11 +38,11 @@ public class MembershipDetailsActivity extends AppCompatActivity {
     }
 
     private void setData(QuickPaySubscriptionModel model) {
-        planName.setText("Plan Name: " + model.planName);
-        validity.setText("Validity: " + model.validityDays + " days");
-        costPerTon.setText("Cost/MT: ₹" + model.costPerMetricTon);
-        expiryDate.setText("Expires On: " + model.expiryDate.substring(0, 10)); // trims time
-        farmerName.setText("Farmer: " + model.farmerName);
-        contactNumber.setText("Phone: " + model.contactNumber);
+        planName.setText(model.planName);
+        validity.setText(model.validityDays + " days");
+        costPerTon.setText("₹" + model.costPerMetricTon);
+        expiryDate.setText(model.expiryDate.substring(0, 10)); // trims time
+        farmerName.setText(model.farmerName);
+        contactNumber.setText(model.contactNumber);
     }
 }

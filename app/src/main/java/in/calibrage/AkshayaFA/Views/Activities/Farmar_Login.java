@@ -109,7 +109,7 @@ public class Farmar_Login extends BaseActivity {
                     if (isOnline()) {
                         if (Request_Type.equalsIgnoreCase("special") || Request_Type.equalsIgnoreCase("Labour Request") ||
                                 Request_Type.equalsIgnoreCase("Collection") || Request_Type.equalsIgnoreCase("Fertilizer") || Request_Type.equalsIgnoreCase("edibleoil") ||
-                                Request_Type.equalsIgnoreCase("Equipment")|| Request_Type.equalsIgnoreCase("BioLab") ||  Request_Type.equalsIgnoreCase("Vendor transport Request")
+                                Request_Type.equalsIgnoreCase("Equipment")|| Request_Type.equalsIgnoreCase("BioLab")
 
                         ) {
 
@@ -462,11 +462,11 @@ public class Farmar_Login extends BaseActivity {
                                     isRequestTypeAvailable = true;
                                     break;
                                 }
-                                else  if (Request_Type.equalsIgnoreCase("Vendor transport Request") && serviceTypeId == 119) {
-                                    navigateToActivity(FarmerActiveplots.class);
-                                    isRequestTypeAvailable = true;
-                                    break;
-                                }
+//                                else  if (Request_Type.equalsIgnoreCase("Vendor transport Request") && serviceTypeId == 119) {
+//                                    navigateToActivity(FarmerActiveplots.class);
+//                                    isRequestTypeAvailable = true;
+//                                    break;
+//                                }
 //                                if (Request_Type.contains("QuickPay") && serviceTypeId == 13) {
 //                                    checkFarmerQuickPayStatus("APWGBDAB00010001"); // Replace with real farmer code
 //                                    isRequestTypeAvailable = true;

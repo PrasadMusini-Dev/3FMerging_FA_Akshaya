@@ -258,7 +258,7 @@
             android:paddingLeft="@dimen/album_title_padding"
             android:paddingRight="@dimen/album_title_padding"
             android:text="@string/intercrops"
-
+android:visibility="gone"
             android:textColor="@color/black"
             android:textSize="@dimen/album_title"
             android:textStyle="bold" />
@@ -268,7 +268,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_below="@id/status_Label"
-
+            android:visibility="gone"
             android:layout_marginTop="@dimen/margin_5"
             android:layout_toRightOf="@+id/textView55"
             android:hint=""

@@ -21,7 +21,10 @@ import in.calibrage.AkshayaFA.Model.resGet3FInfo;
 import in.calibrage.AkshayaFA.R;
 import android.os.Bundle;
 import android.util.Log;
+import android.view.View;
 import android.widget.Button;
+import android.widget.ImageView;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -62,6 +65,7 @@ public class MembershipPlanActivity extends BaseActivity {
     String Farmer_code;
     private Integer User_id;
     LoginResponse created_user;
+    TextView bottomDescription;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -69,6 +73,8 @@ public class MembershipPlanActivity extends BaseActivity {
 
         recyclerView = findViewById(R.id.planRecyclerView);
         subscribeButton = findViewById(R.id.subscribeButton);
+        bottomDescription= findViewById(R.id.bottomDescription);
+
         mdilogue = (SpotsDialog) new SpotsDialog.Builder()
                 .setContext(this)
                 .setTheme(R.style.Custom)
@@ -90,6 +96,13 @@ public class MembershipPlanActivity extends BaseActivity {
                 // Perform subscription action here
             } else {
                 Toast.makeText(this, "Please select a plan", Toast.LENGTH_SHORT).show();
+            }
+        });
+        ImageView back = findViewById(R.id.ivBack);
+        back.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                onBackPressed();
             }
         });
     }
@@ -195,6 +208,7 @@ public class MembershipPlanActivity extends BaseActivity {
 
                             MembershipAdapter adapter = new MembershipAdapter(planList, plan -> {
                                 selectedPlan = plan;
+                                bottomDescription.setText(plan.planName);
                             });
 
                             recyclerView.setAdapter(adapter);

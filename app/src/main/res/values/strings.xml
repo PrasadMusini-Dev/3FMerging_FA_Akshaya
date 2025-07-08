@@ -1075,6 +1075,7 @@
     <string name="rate">Rate per Ton (Rs)</string>
 
     <string name="transportservice">Transport Service</string>
+
     <string name="trans_type">Transport Type</string>
     <string name="vehicle_type">Vehicle Type</string>
     <string name="fromlocation">From Location </string>
@@ -1108,8 +1109,8 @@
     <string name="success_vendortrans">Vendor transport Request Submitted Successfully</string>
     <string name="imdpayment">Immediate Payment</string>
     <string name="enterquantity">Please Enter Expected Quantity</string>
-    <string name="selectedplanname">Paln Name</string>
-    <string name="validitydays">validity Days</string>
+    <string name="selectedplanname">Plan Name</string>
+    <string name="validitydays">Validity Days</string>
     <string name="cost">Cost (MT)</string>
     <string name="success_sub">Subscription Added Successfully</string>
     <string-array name="switch_tabs">

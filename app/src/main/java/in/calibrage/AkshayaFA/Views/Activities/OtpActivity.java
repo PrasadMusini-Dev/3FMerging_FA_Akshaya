@@ -225,7 +225,7 @@ public class OtpActivity extends BaseActivity {
                             e.printStackTrace();
                         }
                         mdilogue.dismiss();
-                      //  showDialog(OtpActivity.this, getString(R.string.server_error));
+                        showDialog(OtpActivity.this, getString(R.string.server_error));
                     }
 
                     @Override
@@ -316,7 +316,7 @@ public class OtpActivity extends BaseActivity {
                                 e1.printStackTrace();
                             }
                         }
-                      //  showDialog(OtpActivity.this, getString(R.string.server_error));
+                        showDialog(OtpActivity.this, getString(R.string.server_error));
                     }
 
                     @Override
@@ -327,18 +327,13 @@ public class OtpActivity extends BaseActivity {
                         if (getServicesByStateCode.getListResult() != null && !getServicesByStateCode.getListResult().isEmpty()) {
                             for (int i = 0; i < getServicesByStateCode.getListResult().size(); i++) {
                                 int serviceTypeId = getServicesByStateCode.getListResult().get(i).getServiceTypeId();
-//                                if (Request_Type.contains("QuickPay") && serviceTypeId == 13) {
-//                                    checkFarmerQuickPayStatus(Farmer_code); // Replace with real farmer code
-//                                    isRequestTypeAvailable = true;
-//                                    break;
-//                                }
+
                                 if (Requested_type.contains("QuickPay") && serviceTypeId == 13) {
-                                  //  navigateToActivity(QuickPayActivity.class);
                                     checkFarmerQuickPayStatus(Farmer_code);
+                                 //   navigateToActivity(QuickPayActivity.class);
                                     isRequestTypeAvailable = true;
                                     break;
-                                }
-                                else if (Requested_type.contains("Visit") && serviceTypeId == 14) {
+                                } else if (Requested_type.contains("Visit") && serviceTypeId == 14) {
                                     navigateToActivity(RequestVisitActivity.class);
                                     isRequestTypeAvailable = true;
                                     break;
@@ -351,6 +346,12 @@ public class OtpActivity extends BaseActivity {
                                     isRequestTypeAvailable = true;
                                     break;
                                 }
+                               else if (Requested_type.equalsIgnoreCase("Vendor transport Request") && serviceTypeId == 119) {
+                                    navigateToActivity(FarmerActiveplots.class);
+                                    isRequestTypeAvailable = true;
+                                    break;
+                                }
+                                
                             }
                         }
 
@@ -361,7 +362,6 @@ public class OtpActivity extends BaseActivity {
                     }
                 });
     }
-
 
     private void checkFarmerQuickPayStatus(String farmerCode) {
         mdilogue.show();
@@ -405,6 +405,13 @@ public class OtpActivity extends BaseActivity {
                 });
     }
 
+    private void navigateToActivity2(Class<?> cls, String farmerCode) {
+        Intent intent = new Intent(this, cls);
+        intent.putExtra("farmerCode", farmerCode);
+        startActivity(intent);
+    }
+
+
     // Helper function to launch an activity
     private void navigateToActivity(Class<?> activityClass) {
         Intent intent = new Intent(getApplicationContext(), activityClass);
@@ -413,11 +420,6 @@ public class OtpActivity extends BaseActivity {
         finish();
     }
 
-    private void navigateToActivity2(Class<?> cls, String farmerCode) {
-        Intent intent = new Intent(this, cls);
-        intent.putExtra("farmerCode", farmerCode);
-        startActivity(intent);
-    }
 
 
 

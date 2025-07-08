@@ -561,7 +561,7 @@
                             style="@style/Common_textView"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="@string/transportservice" />
+                            android:text="@string/vendortransport" />
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
 

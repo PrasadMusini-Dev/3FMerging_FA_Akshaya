@@ -43,11 +43,12 @@
 
         <TextView
             android:id="@+id/titleText"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="         Choose a\nMembership Plan"
+            android:text="Choose a\nMembership Plan"
             android:textSize="35sp"
             android:textStyle="bold"
+            android:textAlignment="center"
             android:textColor="@android:color/black"
             android:lineSpacingExtra="4dp" />
 
@@ -95,7 +96,7 @@
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:background="#D3D3D3" />
+                android:background="@color/black" />
 
             <!-- Row 2 -->
             <LinearLayout
@@ -124,7 +125,7 @@
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:background="#D3D3D3" />
+                android:background="@color/black" />
 
             <!-- Row 3 -->
             <LinearLayout
@@ -153,7 +154,7 @@
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:background="#D3D3D3" />
+                android:background="@color/black" />
 
             <!-- Row 4 -->
             <LinearLayout
@@ -182,7 +183,7 @@
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:background="#D3D3D3" />
+                android:background="@color/black" />
 
             <!-- Row 5 -->
             <LinearLayout
@@ -245,7 +246,7 @@
                 android:text="Subscribe"
                 android:layout_gravity="end"
                 android:textSize="16sp"
-                android:textColor="@android:color/white"
+                android:textColor="@android:color/black"
                 android:background="@drawable/button_background"
                 android:textAllCaps="false"
                 style="?android:attr/borderlessButtonStyle" />

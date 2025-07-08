@@ -2,6 +2,7 @@ package in.calibrage.AkshayaFA.Adapter;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -38,13 +39,13 @@ public class MembershipAdapter extends RecyclerView.Adapter<MembershipAdapter.Vi
     }
 
     @Override
-    public void onBindViewHolder(@NonNull MembershipAdapter.ViewHolder holder, int position) {
+    public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         MembershipPlan plan = planList.get(position);
         holder.planName.setText(plan.planName);
         holder.planDetails.setText(plan.validityDays > 0 ? plan.validityDays + " Days" : "₹" + plan.costPerMetricTon + "/MT");
 
         // Highlight selected item
-        holder.cardView.setCardBackgroundColor(selectedPosition == position ? 0xFFE0F7FA : 0xFFFFFFFF);
+        holder.cardView.setBackgroundColor(selectedPosition == position ? 0xFFE0F7FA : 0xFFFFFFFF);
 
         holder.itemView.setOnClickListener(v -> {
             selectedPosition = position;
