@@ -3,6 +3,8 @@ package in.calibrage.AkshayaFA.service;
 import com.google.gson.JsonObject;
 
 
+import java.util.Map;
+
 import in.calibrage.AkshayaFA.Adapter.PaymentResponseModel;
 import in.calibrage.AkshayaFA.Model.ActiveGodownsModel;
 import in.calibrage.AkshayaFA.Model.AddFarmerTransportationResponse;
@@ -184,6 +186,12 @@ public interface ApiService {
 //
     @GET
     Observable<LabourRecommendationsModel> getrecommdetails(@Url String url);
+
+
+    @GET
+    Observable<Map<String, Object>> checkTransportRequestApi(@Url String url);
+    @GET
+    Observable<Map<String, Object>> getTransportRatesByZoneId(@Url String url);
 //
     @GET
     Observable<LabourDuration> getLabourduration(@Url String url);

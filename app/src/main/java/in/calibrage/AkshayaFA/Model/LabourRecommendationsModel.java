@@ -158,6 +158,18 @@ public class LabourRecommendationsModel {
         @Expose
         private Object mobileNumber;
 
+        @SerializedName("zoneId")
+        @Expose
+        private Integer zoneId;
+        @SerializedName("zoneCode")
+        @Expose
+        private String zoneCode;
+        @SerializedName("zoneName")
+        @Expose
+        private String zoneName;
+
+
+
         public String getPlotcode() {
             return plotcode;
         }
@@ -373,6 +385,30 @@ public class LabourRecommendationsModel {
 
         public void setStateCode(String stateCode) {
             this.stateCode = stateCode;
+        }
+
+        public Integer getZoneId() {
+            return zoneId;
+        }
+
+        public void setZoneId(Integer zoneId) {
+            this.zoneId = zoneId;
+        }
+
+        public String getZoneCode() {
+            return zoneCode;
+        }
+
+        public void setZoneCode(String zoneCode) {
+            this.zoneCode = zoneCode;
+        }
+
+        public String getZoneName() {
+            return zoneName;
+        }
+
+        public void setZoneName(String zoneName) {
+            this.zoneName = zoneName;
         }
     }
 }
