@@ -2,7 +2,9 @@ package in.calibrage.AkshayaFA.Views.Activities;
 
 import android.annotation.SuppressLint;
 import android.content.Intent;
+import android.os.Build;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -17,11 +19,16 @@ import androidx.core.view.WindowInsetsCompat;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+
 import dmax.dialog.SpotsDialog;
 import in.calibrage.AkshayaFA.Model.QuickPaySubscriptionModel;
 import in.calibrage.AkshayaFA.Model.QuickPaySubscriptionResponse;
 import in.calibrage.AkshayaFA.R;
 import in.calibrage.AkshayaFA.common.BaseActivity;
+import in.calibrage.AkshayaFA.service.APIConstantURL;
 import in.calibrage.AkshayaFA.service.ApiService;
 import in.calibrage.AkshayaFA.service.ServiceFactory;
 import rx.Subscriber;
@@ -74,6 +81,39 @@ public class ActiveMemberActivity extends BaseActivity {
         });
 
     }
+
+    public static boolean isDateValid(String expiryDateString) {
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss");
+                LocalDate expiryDate = LocalDateTime.parse(expiryDateString, formatter).toLocalDate();
+                LocalDate currentDate = LocalDate.now();
+
+                return !expiryDate.isBefore(currentDate); // true if today or future
+            }
+        } catch (Exception e) {
+            Log.d("www catch", e.toString());
+            e.printStackTrace();
+        }
+        return false;
+    }
+
+//    public static boolean isDateValid(String expiryDateString) {
+//       try {
+//           DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+//           LocalDate expiryDate = LocalDate.parse(expiryDateString, formatter);
+//           LocalDate currentDate = LocalDate.now();
+//
+//           if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+//               return !expiryDate.isBefore(currentDate);
+//           }
+//       } catch (Exception e) {
+//           Log.d("www catch", e.toString());
+//           e.printStackTrace();
+//       }
+//       return false;
+//    }
+
     private void fetchSubscriptionAndShowDetails(String farmerCode) {
         mdilogue.show();
 
@@ -82,6 +122,8 @@ public class ActiveMemberActivity extends BaseActivity {
         requestObj.add("fromDate", null);
         requestObj.add("toDate", null);
 
+        Log.d("www", APIConstantURL.checkQuickPaySubscription);
+        Log.d("www", requestObj.toString());
         ApiService service = ServiceFactory.createRetrofitService(this, ApiService.class);
         mSubscription = service.checkQuickPaySubscription(requestObj)
                 .subscribeOn(Schedulers.io())
@@ -96,12 +138,17 @@ public class ActiveMemberActivity extends BaseActivity {
                     public void onError(Throwable e) {
                         mdilogue.dismiss();
                         showDialog(ActiveMemberActivity.this, "Failed to load subscription details.");
+                        Log.d("www", e.toString());
                     }
 
                     @Override
                     public void onNext(QuickPaySubscriptionResponse response) {
                         mdilogue.dismiss();
-                        if (response != null && response.isSuccess && response.listResult != null && !response.listResult.isEmpty()) {
+                        Log.d("www", "onNext called");
+                        QuickPaySubscriptionModel mQuickPaySubscriptionModel = response.listResult.get(0);
+
+                        boolean isValid = isDateValid(mQuickPaySubscriptionModel.getExpiryDate());
+                        if (response != null && response.isSuccess && response.listResult != null && !response.listResult.isEmpty() && isValid) {
                             QuickPaySubscriptionModel model = response.listResult.get(0);
 
                             Intent intent = new Intent(ActiveMemberActivity.this, MembershipDetailsActivity.class);

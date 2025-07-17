@@ -1,5 +1,6 @@
 package in.calibrage.AkshayaFA.Views.Activities;
 
+import android.app.Dialog;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 
@@ -19,10 +20,13 @@ import in.calibrage.AkshayaFA.Model.MembershipResponse;
 import in.calibrage.AkshayaFA.Model.SubscriptionRequest;
 import in.calibrage.AkshayaFA.Model.resGet3FInfo;
 import in.calibrage.AkshayaFA.R;
+
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
 import android.widget.Button;
+import android.widget.CheckBox;
+import android.widget.CompoundButton;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -40,6 +44,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
+import java.util.stream.Collectors;
 
 import in.calibrage.AkshayaFA.common.BaseActivity;
 import in.calibrage.AkshayaFA.localData.SharedPrefsData;
@@ -61,11 +66,13 @@ public class MembershipPlanActivity extends BaseActivity {
     private Button subscribeButton;
     private MembershipPlan selectedPlan;
     private Subscription mSubscription;
-    private SpotsDialog mdilogue ;
+    private SpotsDialog mdilogue;
     String Farmer_code;
     private Integer User_id;
     LoginResponse created_user;
     TextView bottomDescription;
+    CheckBox quickPayCheckBox;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -73,7 +80,9 @@ public class MembershipPlanActivity extends BaseActivity {
 
         recyclerView = findViewById(R.id.planRecyclerView);
         subscribeButton = findViewById(R.id.subscribeButton);
-        bottomDescription= findViewById(R.id.bottomDescription);
+        bottomDescription = findViewById(R.id.bottomDescription);
+
+        quickPayCheckBox = (CheckBox) findViewById(R.id.quickPayCheckBox);
 
         mdilogue = (SpotsDialog) new SpotsDialog.Builder()
                 .setContext(this)
@@ -86,16 +95,19 @@ public class MembershipPlanActivity extends BaseActivity {
 
         subscribeButton.setOnClickListener(v -> {
             if (selectedPlan != null) {
-                Toast.makeText(this, "Selected: " + selectedPlan.planName, Toast.LENGTH_SHORT).show();
-                if (isOnline())
-                    subscribeToPlan(selectedPlan);
-                else {
-                    showDialog(MembershipPlanActivity.this, getResources().getString(R.string.Internet));
-
+//                Toast.makeText(this, "Selected: " + selectedPlan.getPlanName(), Toast.LENGTH_SHORT).show();
+                if (quickPayCheckBox.isChecked()) {
+                    if (isOnline())
+                        subscribeToPlan(selectedPlan);
+                    else {
+                        showDialog(MembershipPlanActivity.this, getResources().getString(R.string.Internet));
+                    }
+                } else {
+                    Toast.makeText(this, "Please Accept the Terms and Conditions", Toast.LENGTH_SHORT).show();
                 }
                 // Perform subscription action here
             } else {
-                Toast.makeText(this, "Please select a plan", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "Please Select a Plan", Toast.LENGTH_SHORT).show();
             }
         });
         ImageView back = findViewById(R.id.ivBack);
@@ -105,6 +117,47 @@ public class MembershipPlanActivity extends BaseActivity {
                 onBackPressed();
             }
         });
+
+
+        quickPayCheckBox.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+                if (isChecked) {
+                    Dialog myDialog = new Dialog(MembershipPlanActivity.this);
+                    showCustomDialog();
+                }
+            }
+        });
+
+
+    }
+
+    private void showCustomDialog() {
+        final Dialog dialog = new Dialog(this);
+        // Include dialog.xml file
+        dialog.setContentView(R.layout.loan_dialog);
+        // Set dialog title
+        dialog.setTitle("Custom Dialog");
+
+        TextView ok = (TextView) dialog.findViewById(R.id.ok);
+
+        TextView getTerms = (TextView) dialog.findViewById(R.id.txtclose);
+        //  image.setImageResource(R.drawable.ic_action_duration);
+
+        dialog.show();
+        ok.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                dialog.dismiss();
+            }
+        });
+        getTerms.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                dialog.dismiss();
+            }
+        });
+
     }
 
     private void subscribeToPlan(MembershipPlan selectedPlan) {
@@ -146,12 +199,12 @@ public class MembershipPlanActivity extends BaseActivity {
                         mdilogue.dismiss();
                         if (response.getIsSuccess()) {
                             List<MSGmodel> displayList = new ArrayList<>();
-                            displayList.add(new MSGmodel(getString(R.string.selectedplanname), selectedPlan.planName));
-                            displayList.add(new MSGmodel(getString(R.string.validitydays), selectedPlan.validityDays + ""));
-                            displayList.add(new MSGmodel(getString(R.string.cost), selectedPlan.costPerMetricTon + ""));
-                          //  validityDays  costPerMetricTon
+                            displayList.add(new MSGmodel(getString(R.string.selectedplanname), selectedPlan.getPlanName()));
+                            displayList.add(new MSGmodel(getString(R.string.validitydays), selectedPlan.getValidityDays() + ""));
+                            displayList.add(new MSGmodel(getString(R.string.cost), selectedPlan.getCostPerMetricTon() + ""));
+                            //  validityDays  costPerMetricTon
                             showSuccessDialog(displayList, getResources().getString(R.string.success_sub));
-                          //  showDialog(MembershipPlanActivity.this, "Subscription Successful!");
+                            //  showDialog(MembershipPlanActivity.this, "Subscription Successful!");
                         } else {
                             showDialog(MembershipPlanActivity.this, response.getEndUserMessage());
                         }
@@ -163,12 +216,12 @@ public class MembershipPlanActivity extends BaseActivity {
         SubscriptionRequest model = new SubscriptionRequest();
         created_user = SharedPrefsData.getCreatedUser(MembershipPlanActivity.this);
 
-        User_id= created_user.getResult().getUserInfos().getId();
+        User_id = created_user.getResult().getUserInfos().getId();
         model.setId(null);
         model.setFarmerCode(Farmer_code); // Replace with actual value
-        model.setPlanId(selectedPlan.id);
-        model.setValidityDays(selectedPlan.validityDays);
-        model.setCostPerMetricTon(selectedPlan.costPerMetricTon);
+        model.setPlanId(selectedPlan.getId());
+        model.setValidityDays(selectedPlan.getValidityDays());
+        model.setCostPerMetricTon(selectedPlan.getCostPerMetricTon());
         model.setIsActive(true);
         model.setCreatedByUserId(User_id); // replace with actual user ID
         model.setUpdatedByUserId(User_id); // replace with actual user ID
@@ -181,7 +234,6 @@ public class MembershipPlanActivity extends BaseActivity {
 
         return new Gson().toJsonTree(model).getAsJsonObject();
     }
-
 
 
     private void fetchPlans() {
@@ -201,19 +253,50 @@ public class MembershipPlanActivity extends BaseActivity {
                         showDialog(MembershipPlanActivity.this, getString(R.string.server_error));
                     }
 
+                    /*                    @Override
+                                        public void onNext(MembershipResponse response) {
+                                            if (response.isSuccess) {
+                                                List<MembershipPlan> planList = response.listResult;
+
+                                                MembershipAdapter adapter = new MembershipAdapter(planList, plan -> {
+                                                    selectedPlan = plan;
+                                                    bottomDescription.setText(plan.planName);
+                                                });
+
+                                                recyclerView.setAdapter(adapter);
+                                            }
+                                        }*/
                     @Override
                     public void onNext(MembershipResponse response) {
                         if (response.isSuccess) {
                             List<MembershipPlan> planList = response.listResult;
 
-                            MembershipAdapter adapter = new MembershipAdapter(planList, plan -> {
+                            List<MembershipPlan> activePlans;
+
+                            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.N) {
+                                activePlans = planList.stream()
+                                        .filter(p -> Boolean.TRUE.equals(p.getIsActive()))
+                                        .collect(Collectors.toList());
+                            } else {
+                                // For devices below Android N (API 24)
+                                activePlans = new ArrayList<>();
+                                for (MembershipPlan p : planList) {
+                                    if (Boolean.TRUE.equals(p.getIsActive())) {
+                                        activePlans.add(p);
+                                    }
+                                }
+                            }
+
+                            MembershipAdapter adapter = new MembershipAdapter(activePlans, plan -> {
                                 selectedPlan = plan;
-                                bottomDescription.setText(plan.planName);
+                                bottomDescription.setText(plan.getPlanName());
                             });
 
                             recyclerView.setAdapter(adapter);
                         }
                     }
+
+
 //        ApiService service = ApiClient.getClient().create(ApiService.class);
 //        service.getMembershipPlans().enqueue(new Callback<MembershipResponse>() {
 //            @Override
@@ -233,6 +316,6 @@ public class MembershipPlanActivity extends BaseActivity {
 //            public void onFailure(Call<MembershipResponse> call, Throwable t) {
 //                Log.e("API Error", t.getMessage());
 //            }
-        });
+                });
     }
 }

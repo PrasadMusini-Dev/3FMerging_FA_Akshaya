@@ -293,12 +293,13 @@ public class Quickpay_SummaryActivity extends BaseActivity {
             @Override
             public void onClick(View view) {
                 if (validations()) {
-                    signature_popup();
-//                    if (isOnline()) {
-//                        //submitReq();
-//                    } else {
-//                        showDialog(Quickpay_SummaryActivity.this, getResources().getString(R.string.Internet));
-//                    } }
+                    Double dues = totalamounttopay;
+
+                    if (dues > 0.0) {
+                        signature_popup();
+                    } else {
+                        showDialog(Quickpay_SummaryActivity.this,getString(R.string.enter_loan_amount));
+                    }
                 }
             }
         });
@@ -925,57 +926,51 @@ public class Quickpay_SummaryActivity extends BaseActivity {
     @RequiresApi(api = Build.VERSION_CODES.KITKAT)
     private void submitReq() {
 
-        Double d1 = totalamounttopay;
+        mdilogue.show();
+        JsonObject object = quickReuestobject();
 
-        if (d1 > 0.0) {
-            mdilogue.show();
-            JsonObject object = quickReuestobject();
+        ApiService service = ServiceFactory.createRetrofitService(this, ApiService.class);
+        mSubscription = service.postquickpay(object)
+                .subscribeOn(Schedulers.newThread())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(new Subscriber<QuickPayResponce>() {
+                    @Override
+                    public void onCompleted() {
+                        mdilogue.dismiss();
+                    }
 
-            ApiService service = ServiceFactory.createRetrofitService(this, ApiService.class);
-            mSubscription = service.postquickpay(object)
-                    .subscribeOn(Schedulers.newThread())
-                    .observeOn(AndroidSchedulers.mainThread())
-                    .subscribe(new Subscriber<QuickPayResponce>() {
-                        @Override
-                        public void onCompleted() {
-                            mdilogue.dismiss();
-                        }
-
-                        @Override
-                        public void onError(Throwable e) {
-                            if (e instanceof HttpException) {
-                                ((HttpException) e).code();
-                                ((HttpException) e).message();
-                                ((HttpException) e).response().errorBody();
-                                try {
-                                    ((HttpException) e).response().errorBody().string();
-                                } catch (IOException e1) {
-                                    e1.printStackTrace();
-                                }
-                                e.printStackTrace();
+                    @Override
+                    public void onError(Throwable e) {
+                        if (e instanceof HttpException) {
+                            ((HttpException) e).code();
+                            ((HttpException) e).message();
+                            ((HttpException) e).response().errorBody();
+                            try {
+                                ((HttpException) e).response().errorBody().string();
+                            } catch (IOException e1) {
+                                e1.printStackTrace();
                             }
-                            mdilogue.cancel();
+                            e.printStackTrace();
+                        }
+                        mdilogue.cancel();
+                    }
+
+                    @Override
+                    public void onNext(final QuickPayResponce quickPayResponce) {
+                        mdilogue.dismiss();
+                        if (quickPayResponce.getIsSuccess()) {
+                            result = quickPayResponce.getResult();
+                            Log.e("result===",result);
+                            showSuccesspdf(result);
+
+                        } else {
+                            showDialog(Quickpay_SummaryActivity.this, quickPayResponce.getEndUserMessage());
                         }
 
-                        @Override
-                        public void onNext(final QuickPayResponce quickPayResponce) {
-                            mdilogue.dismiss();
-                            if (quickPayResponce.getIsSuccess()) {
-                                result = quickPayResponce.getResult();
-                                Log.e("result===",result);
-                                showSuccesspdf(result);
-
-                            } else {
-                                showDialog(Quickpay_SummaryActivity.this, quickPayResponce.getEndUserMessage());
-                            }
-
-                        }
+                    }
 
 
-                    });
-        } else {
-            showDialog(Quickpay_SummaryActivity.this,getString(R.string.enter_loan_amount));
-        }
+                });
 
     }
 

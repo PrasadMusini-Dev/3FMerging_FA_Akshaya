@@ -84,6 +84,7 @@ public class vendor_transport_Activity extends BaseActivity implements DatePicke
     MultiSelectionSpinner multiSelectionSpinner;
     EditText pref_date;
     static double totalConveyanceFee;
+    static double totalFFBTransportCost = 0;
 
     DecimalFormat df = new DecimalFormat("######0.00");
 
@@ -232,9 +233,9 @@ public class vendor_transport_Activity extends BaseActivity implements DatePicke
 
                         tvTotalTransportCost.setText(calculateTransportCost(mVendorTransportRatesModel.getRate(), quantity));
                         tvTotalFFBTransportCost.setText(calculateFFBTransportCost(mVendorTransportRatesModel.getRate(), mVendorTransportRatesModel.getRequestRate(), quantity));
-                        tvConveyanceFee.setText(String.format("%.2f", mVendorTransportRatesModel.getConveyanceFee()));
-                        tvTotalConveyanceFee.setText(calculateTotalConveyanceFee(mVendorTransportRatesModel.getConveyanceFee(), quantity));
-                        tvNetTransporterPayment.setText(calculateNetTransporterPayment(totalConveyanceFee, mVendorTransportRatesModel.getConveyanceFee()));
+//                        tvConveyanceFee.setText(String.format("%.2f", mVendorTransportRatesModel.getConveyanceFee()));
+//                        tvTotalConveyanceFee.setText(calculateTotalConveyanceFee(mVendorTransportRatesModel.getConveyanceFee(), quantity));
+                        tvNetTransporterPayment.setText(calculateNetTransporterPayment(totalFFBTransportCost, mVendorTransportRatesModel.getConveyanceFee()));
                     }
                 } else {
                     transportRatesLayout.setVisibility(View.GONE);
@@ -295,7 +296,7 @@ public class vendor_transport_Activity extends BaseActivity implements DatePicke
                 // Setting Min Date to today date
                 // Setting Min Date to today date
                 Calendar min_date_c = Calendar.getInstance();
-                min_date_c.set(Calendar.DATE, Day + 3);
+//                min_date_c.set(Calendar.DATE, Day + 3);
                 datePickerDialog.setMinDate(min_date_c);
 
                 // Setting Max Date to next 2 years
@@ -364,8 +365,8 @@ public class vendor_transport_Activity extends BaseActivity implements DatePicke
 
     public static String calculateFFBTransportCost(Double rate, Double requestRate, Double expectedQuantity) {
         if (rate != null && requestRate != null && expectedQuantity != null) {
-            double result = (rate * expectedQuantity) + requestRate;
-            return String.format("%.2f", result);
+            totalFFBTransportCost = (rate * expectedQuantity) + requestRate;
+            return String.format("%.2f", totalFFBTransportCost);
         } else {
             return "0";
         }
@@ -381,9 +382,9 @@ public class vendor_transport_Activity extends BaseActivity implements DatePicke
     }
 
 
-    public static String calculateNetTransporterPayment(double totalConveyanceFee, Double conveyanceFee) {
+    public static String calculateNetTransporterPayment(double totalFFBTransportCost, Double conveyanceFee) {
         if (conveyanceFee != null) {
-            double result = totalConveyanceFee - conveyanceFee;
+            double result = totalFFBTransportCost - conveyanceFee;
             return String.format("%.2f", result);
         } else {
             return "0";
@@ -537,8 +538,8 @@ public class vendor_transport_Activity extends BaseActivity implements DatePicke
         tvReceivedQty = (TextView) findViewById(R.id.tvReceivedQty);
         tvTotalTransportCost = (TextView) findViewById(R.id.tvTotalTransportCost);
         tvTotalFFBTransportCost = (TextView) findViewById(R.id.tvTotalFFBTransportCost);
-        tvConveyanceFee = (TextView) findViewById(R.id.tvConveyanceFee);
-        tvTotalConveyanceFee = (TextView) findViewById(R.id.tvTotalConveyanceFee);
+//        tvConveyanceFee = (TextView) findViewById(R.id.tvConveyanceFee);
+//        tvTotalConveyanceFee = (TextView) findViewById(R.id.tvTotalConveyanceFee);
         tvNetTransporterPayment = (TextView) findViewById(R.id.tvNetTransporterPayment);
 
 

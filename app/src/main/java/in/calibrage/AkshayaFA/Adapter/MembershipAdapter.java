@@ -41,8 +41,8 @@ public class MembershipAdapter extends RecyclerView.Adapter<MembershipAdapter.Vi
     @Override
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         MembershipPlan plan = planList.get(position);
-        holder.planName.setText(plan.planName);
-        holder.planDetails.setText(plan.validityDays > 0 ? plan.validityDays + " Days" : "₹" + plan.costPerMetricTon + "/MT");
+        holder.planName.setText(plan.getPlanName());
+        holder.planDetails.setText(plan.getValidityDays() > 0 ? plan.getValidityDays() + " Days" : "₹" + plan.getCostPerMetricTon() + "/MT");
 
         // Highlight selected item
         holder.cardView.setBackgroundColor(selectedPosition == position ? 0xFFE0F7FA : 0xFFFFFFFF);

@@ -392,7 +392,7 @@ public class OtpActivity extends BaseActivity {
                         mdilogue.dismiss();
                         if (response.isSuccess && response.listResult != null && !response.listResult.isEmpty()) {
                             QuickPaySubscriptionModel model = response.listResult.get(0);
-                            if (model.isActive) {
+                            if (model.getActive()) {
                                 navigateToActivity2(ActiveMemberActivity.class, farmerCode);
 
                             } else {
