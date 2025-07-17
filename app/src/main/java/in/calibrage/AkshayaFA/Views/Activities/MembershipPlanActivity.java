@@ -103,11 +103,13 @@ public class MembershipPlanActivity extends BaseActivity {
                         showDialog(MembershipPlanActivity.this, getResources().getString(R.string.Internet));
                     }
                 } else {
-                    Toast.makeText(this, "Please Accept the Terms and Conditions", Toast.LENGTH_SHORT).show();
+//                    Toast.makeText(this, "Please Accept the Terms and Conditions", Toast.LENGTH_SHORT).show();
+                    showDialog(MembershipPlanActivity.this, "Please Accept the Terms and Conditions");
                 }
                 // Perform subscription action here
             } else {
-                Toast.makeText(this, "Please Select a Plan", Toast.LENGTH_SHORT).show();
+//                Toast.makeText(this, "Please Select a Plan", Toast.LENGTH_SHORT).show();
+                showDialog(MembershipPlanActivity.this, "Please Select a Plan");
             }
         });
         ImageView back = findViewById(R.id.ivBack);
