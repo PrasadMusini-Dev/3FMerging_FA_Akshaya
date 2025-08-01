@@ -610,7 +610,7 @@
     <string name="tansportation_note">ಎಫ್ಎಫ್ಬಿ  ಸಂಗ್ರಹದ ಸಮಯದಲ್ಲಿ ಪ್ಲಾಟ್ ಘೋಷಿಸದಿದ್ದರೆ, ಎಲ್ಲಾ ಪ್ಲಾಟ್ಗಳ ಸರಾಸರಿ ಸಾರಿಗೆ ದರವನ್ನು ಲೆಕ್ಕಹಾಕಲಾಗುತ್ತದೆವಯಸ್ಸು, ಗಾತ್ರ ಮತ್ತು ನಿರೀಕ್ಷಿತ ಎಫ್ಎಫ್ಬಿ ಆಧರಿಸಿ.</string>
     <string name="transportationrates">ಸಾರಿಗೆ ದರಗಳು</string>
     <string name="rate">ಪ್ರತಿ ಟನ್‌ಗೆ ದರ (ರೂ)</string>
-
+    <string name="ffb_transport_success">FFB Transport Request Submitted Successfully</string>
     <string name="quickpay_details">ತ್ವರಿತ ವೇತನ ವಿವರಗಳು</string>
     <string name="collectionsdetails">ಸಂಗ್ರಹ ವಿವರಗಳು</string>
     <string name="ffbratenorthere"><![CDATA[<p>ನಿಮ್ಮ ಸಂಗ್ರಹಣೆಗಳಲ್ಲಿ ಒಂದು <b>ತ್ವರಿತ ವೇತನ ದರವನ್ನು</b> ಹೊಂದಿಲ್ಲ. ತ್ವರಿತ ವೇತನ ವಿನಂತಿಯನ್ನು ಹೆಚ್ಚಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ</p>]]></string>

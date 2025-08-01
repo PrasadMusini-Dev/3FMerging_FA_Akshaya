@@ -49,7 +49,7 @@ public class ModelEdibleAdapter extends RecyclerView.Adapter<ModelEdibleAdapter.
     public Context mContext;
     PopupWindow popUp;
     LinearLayout layout;
-    TextView Product_Name,product_price, discountprice,productsize,gst_price,cancel,instock;
+    TextView Product_Name, product_price, discountprice, productsize, gst_price, cancel, instock;
     Double discount_cost, itemcost;
     WindowManager.LayoutParams params;
     LinearLayout mainLayout;
@@ -58,14 +58,13 @@ public class ModelEdibleAdapter extends RecyclerView.Adapter<ModelEdibleAdapter.
     LinearLayout des_linear;
 
 
-
     //List of superHeroes
     List<ModelFert> list_products = new ArrayList<>();
     LayoutInflater mInflater;
     public ImageView new_image;
     private OnClickAck onClickAck1;
-    String Description, ProductName,image_url,product_size,Product_uom ,final_amount;
-    double onlygst, gst,discountgst ,discount_price,price;
+    String Description, ProductName, image_url, product_size, Product_uom, final_amount;
+    double onlygst, gst, discountgst, discount_price, price;
     String gstprice;
     int Available_quantity;
     private listner listner;
@@ -99,10 +98,10 @@ public class ModelEdibleAdapter extends RecyclerView.Adapter<ModelEdibleAdapter.
         holder.imageView2.setImageUrl(superHero.getImageUrl(), imageLoader);
         // holder.imageView.setImageUrl(superHero.getImageUrl(), imageLoader);
 
-        Picasso.with(mContext )
+        Picasso.with(mContext)
                 .load(superHero.getImageUrl())
-                .error(R.drawable.ic_applogo )
-                .placeholder( R.drawable.progress_animation)
+                .error(R.drawable.ic_applogo)
+                .placeholder(R.drawable.progress_animation)
                 .into(holder.imageView);
 
         holder.currentFoodName.setText(superHero.getName());
@@ -130,7 +129,7 @@ public class ModelEdibleAdapter extends RecyclerView.Adapter<ModelEdibleAdapter.
 //            onlygst = 0.00;
 //        }
 
-        holder.quantityText.setText("" +superHero.getmQuantity());
+        holder.quantityText.setText("" + superHero.getmQuantity());
         Log.d("PRODUCT ", "---- analysis -----(withgstitemcost)  :" + onlygst);
         Double finalwithGST = itemcost + onlygst;
 
@@ -139,15 +138,15 @@ public class ModelEdibleAdapter extends RecyclerView.Adapter<ModelEdibleAdapter.
 
         String total_amount = df.format(finalwithGST);
 
-        holder.currentCost.setText(mContext.getString(R.string.Rs) +df.format(itemcost));
+        holder.currentCost.setText(mContext.getString(R.string.Rs) + df.format(itemcost));
 
         //  holder.disc.setText(superHero.getDescription());
-        if (!TextUtils.isEmpty(superHero.getSize() +"")) {
+        if (!TextUtils.isEmpty(superHero.getSize() + "")) {
             holder.size.setText(superHero.getSize() + " " + superHero.getUomType());
         } else {
             holder.size.setText("N/A");
         }
-        if(superHero.getmQuantity() < superHero.getAvail_quantity()) {
+        if (superHero.getmQuantity() < superHero.getAvail_quantity()) {
             holder.quantityText.setText("" + superHero.getmQuantity());
             // holder.addMeal.setEnabled(true);
 
@@ -158,17 +157,17 @@ public class ModelEdibleAdapter extends RecyclerView.Adapter<ModelEdibleAdapter.
             @Override
             public void onClick(View view) {
                 Description = superHero.getDescription();
-                image_url=superHero.getImageUrl();
-                price =superHero.getPrice();
+                image_url = superHero.getImageUrl();
+                price = superHero.getPrice();
                 ProductName = superHero.getName();
-                discount_price=superHero.getDiscountedPrice();
-                product_size=superHero.getSize()+"";
-                Product_uom =superHero.getUomType();
-                gstprice=superHero.getgst();
-                final_amount =superHero.getmAmount();
+                discount_price = superHero.getDiscountedPrice();
+                product_size = superHero.getSize() + "";
+                Product_uom = superHero.getUomType();
+                gstprice = superHero.getgst();
+                final_amount = superHero.getmAmount();
 
-                Available_quantity =superHero.getAvail_quantity();
-                Log.e("Description==160",  discount_price +"   price"+price +"");
+                Available_quantity = superHero.getAvail_quantity();
+                Log.e("Description==160", discount_price + "   price" + price + "");
                 displayPopupWindow(view);
             }
         });
@@ -176,17 +175,17 @@ public class ModelEdibleAdapter extends RecyclerView.Adapter<ModelEdibleAdapter.
             @Override
             public void onClick(View view) {
                 Description = superHero.getDescription();
-                image_url=superHero.getImageUrl();
-                price =superHero.getPrice();
+                image_url = superHero.getImageUrl();
+                price = superHero.getPrice();
                 ProductName = superHero.getName();
-                discount_price=superHero.getDiscountedPrice();
-                product_size=superHero.getSize()+"";
-                Product_uom =superHero.getUomType();
-                gstprice=superHero.getgst();
-                final_amount =superHero.getmAmount();
+                discount_price = superHero.getDiscountedPrice();
+                product_size = superHero.getSize() + "";
+                Product_uom = superHero.getUomType();
+                gstprice = superHero.getgst();
+                final_amount = superHero.getmAmount();
 
-                Available_quantity =superHero.getAvail_quantity();
-                Log.e("Description==160",  discount_price +"   price"+price +"");
+                Available_quantity = superHero.getAvail_quantity();
+                Log.e("Description==160", discount_price + "   price" + price + "");
                 displayPopupWindow(view);
             }
         });
@@ -199,18 +198,18 @@ public class ModelEdibleAdapter extends RecyclerView.Adapter<ModelEdibleAdapter.
         });
 
 
-        discount_cost =superHero.getDiscountedPrice();
-        Log.e("discount_cost==",discount_cost+"");
+        discount_cost = superHero.getDiscountedPrice();
+        Log.e("discount_cost==", discount_cost + "");
         discountgst = (discount_cost / 100.0f) * gst;
-        Double finaldiscount= discount_cost + discountgst;
+        Double finaldiscount = discount_cost + discountgst;
 
         holder.actual_amt.setText(mContext.getString(R.string.Rs) + df.format(discount_cost));
-        Log.e("cost===191", superHero.getmAmount()+"===============110"+superHero.getDiscountedPrice());
-        if (superHero.getmAmount().equals("null") || superHero.getmAmount().equalsIgnoreCase(superHero.getDiscountedPrice()+"") ) {
-            Log.e("cost===193", superHero.getmAmount()+"===============110"+superHero.getDiscountedPrice());
+        Log.e("cost===191", superHero.getmAmount() + "===============110" + superHero.getDiscountedPrice());
+        if (superHero.getmAmount().equals("null") || superHero.getmAmount().equalsIgnoreCase(superHero.getDiscountedPrice() + "")) {
+            Log.e("cost===193", superHero.getmAmount() + "===============110" + superHero.getDiscountedPrice());
             holder.actual_amt.setVisibility(View.INVISIBLE);
         } else {
-            Log.e("cost===196", superHero.getmAmount()+"===============110"+superHero.getDiscountedPrice());
+            Log.e("cost===196", superHero.getmAmount() + "===============110" + superHero.getDiscountedPrice());
             holder.actual_amt.setVisibility(View.VISIBLE);
             holder.actual_amt.setPaintFlags(holder.actual_amt.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
         }
@@ -222,9 +221,6 @@ public class ModelEdibleAdapter extends RecyclerView.Adapter<ModelEdibleAdapter.
 //        }
 
         String powers = "";
-
-
-
 
 
         holder.addMeal.setOnClickListener(new View.OnClickListener() {
@@ -263,19 +259,23 @@ public class ModelEdibleAdapter extends RecyclerView.Adapter<ModelEdibleAdapter.
                             itemcost = Double.valueOf(superHero.getmAmount());
                         }
                         Log.d("PRODUCT ", "---- analysis -----(itemcost)  :" + itemcost);
-                        Double gst = Double.valueOf(superHero.getgst());
+                        Log.d("PRODUCT ", "---- superHero.getgst() -----: " + superHero.getgst());
+//                        Double gst = Double.valueOf(superHero.getgst().equals("null") ? "0" : superHero.getgst());
+                        String gstStr = superHero.getgst();
+                        String number = (gstStr == null || gstStr.equals("null")) ? "0" : gstStr;
+                        Double gst = Double.valueOf(number);
                         Log.d("PRODUCT ", "---- analysis -----(gst)  :" + gst);
                         double onlygst = (itemcost / 100.0f) * gst;
                         Log.d("PRODUCT ", "---- analysis -----(withgstitemcost)  :" + onlygst);
                         Double finalwithGST = itemcost + onlygst;
                         DecimalFormat df = new DecimalFormat("####0.00");
-                        double Gst = Double.parseDouble(superHero.getgst());
+                        double Gst = Double.parseDouble((gstStr == null || gstStr.equals("null")) ? "0" : gstStr);
                         double total_amount = Double.parseDouble(df.format(finalwithGST));
                         Log.d("PRODUCT ", "---- analysis -----  " + total_amount);
 
                         myProducts.add(new SelectedProducts(1, superHero.getName(),
                                 itemcost, itemcost, Gst, itemcost, superHero.getSize(),
-                                superHero.getProduct_code(),superHero.getId(), superHero.getTransPortActualPriceInclGST(), superHero.getTransportGSTPercentage()));
+                                superHero.getProduct_code(), superHero.getId(), superHero.getTransPortActualPriceInclGST(), superHero.getTransportGSTPercentage()));
                         Log.d("PRODUCT ", "---- analysis -----(Add new)  ");
                         superHero.setmQuantity(1);
                         notifyItemChanged(position);
@@ -344,6 +344,7 @@ public class ModelEdibleAdapter extends RecyclerView.Adapter<ModelEdibleAdapter.
 //        }
 
     }
+
     public void showDialog(Context context, String msg) {
         final Dialog dialog = new Dialog(context, R.style.DialogSlideAnim);
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
@@ -368,49 +369,48 @@ public class ModelEdibleAdapter extends RecyclerView.Adapter<ModelEdibleAdapter.
             }
         }, 500);
     }
+
     private void displayPopupWindow(View anchorView) {
         //  View container;
-        Log.e("Description==252", Description + "price=="+ price + discount_price +product_size + gstprice);
+        Log.e("Description==252", Description + "price==" + price + discount_price + product_size + gstprice);
         //    final PopupWindow popup = new PopupWindow(context);
 
-        final PopupWindow   popup = new PopupWindow(layout, ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, true);
-
+        final PopupWindow popup = new PopupWindow(layout, ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, true);
 
 
         LayoutInflater inflater = (LayoutInflater) mContext.getSystemService(Context.LAYOUT_INFLATER_SERVICE);
         View layout = inflater.inflate(R.layout.popup_content, null);
         TextView text = layout.findViewById(R.id.product_description);
-        new_image =layout.findViewById(R.id.product_image);
-        Product_Name =layout.findViewById(R.id.product_title);
-        des_linear=layout.findViewById(R.id.des_linear);
-        product_price=layout.findViewById(R.id.product_price);
-        instock =layout.findViewById(R.id.instock);
-        discountprice =layout.findViewById(R.id.discount_price);
-        productsize=layout.findViewById(R.id.product_size);
-        cancel=layout.findViewById(R.id.cancel);
-        gst_price=layout.findViewById(R.id.gst_price);
-        if(Description != null && !Description .isEmpty()){
+        new_image = layout.findViewById(R.id.product_image);
+        Product_Name = layout.findViewById(R.id.product_title);
+        des_linear = layout.findViewById(R.id.des_linear);
+        product_price = layout.findViewById(R.id.product_price);
+        instock = layout.findViewById(R.id.instock);
+        discountprice = layout.findViewById(R.id.discount_price);
+        productsize = layout.findViewById(R.id.product_size);
+        cancel = layout.findViewById(R.id.cancel);
+        gst_price = layout.findViewById(R.id.gst_price);
+        if (Description != null && !Description.isEmpty()) {
             des_linear.setVisibility(View.VISIBLE);
-            Log.e("Description====336",Description);
-        }
-        else {
-            Log.e("Description====339",Description);
+            Log.e("Description====336", Description);
+        } else {
+            Log.e("Description====339", Description);
             des_linear.setVisibility(View.GONE);
         }
         text.setText(Description);
-        Picasso.with(mContext).load(image_url).error(R.drawable.ic_user).placeholder( R.drawable.progress_animation).into(new_image);
+        Picasso.with(mContext).load(image_url).error(R.drawable.ic_user).placeholder(R.drawable.progress_animation).into(new_image);
 
         new_image.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Context  context=mContext.getApplicationContext();
+                Context context = mContext.getApplicationContext();
                 mInflater = LayoutInflater.from(context);
                 AlertDialog.Builder mBuilder = new AlertDialog.Builder(mContext);
-                View mView =mInflater.inflate(R.layout.dialog_custom_layout, null);
-                TextView cancel =mView.findViewById(R.id.cancel);
+                View mView = mInflater.inflate(R.layout.dialog_custom_layout, null);
+                TextView cancel = mView.findViewById(R.id.cancel);
                 //  Picasso.with(mContext).load(getCollectionInfoById.getResult().getReceiptImg()).error(R.drawable.ic_user).into(photoView);
                 PhotoView photoView = mView.findViewById(R.id.imageView);
-                Picasso.with(mContext).load(image_url).error(R.drawable.ic_user).placeholder( R.drawable.progress_animation).into(photoView);
+                Picasso.with(mContext).load(image_url).error(R.drawable.ic_user).placeholder(R.drawable.progress_animation).into(photoView);
                 //photoView.setImageResource(Integer.parseInt(getCollectionInfoById.getResult().getReceiptImg()));
                 mBuilder.setView(mView);
 
@@ -428,25 +428,24 @@ public class ModelEdibleAdapter extends RecyclerView.Adapter<ModelEdibleAdapter.
 
         // double total_amount = Double.parseDouble(df.format(finalwithGST));
         //  imageLoader.get(image_url, ImageLoader.getImageListener(new_image, R.mipmap.ic_launcher, android.R.drawable.ic_dialog_alert));
-        Product_Name.setText(": "+ProductName);
-        product_price.setText("  "+df.format(Math.round(discount_price)));
-        discountprice.setText(": "+df.format(Math.round(price)));
-        productsize.setText(": "+product_size + " "+ Product_uom);
-        gst_price.setText(": "+gstprice);
-        instock.setText(": "+Available_quantity);
-        Log.e("finalamount ",final_amount);
-        if(final_amount.equalsIgnoreCase("null") || final_amount.equalsIgnoreCase(discount_price +"")){
-            Log.e("finalamount ",final_amount);
-            Log.e("price====381",product_price.getText()+"====="+discountprice.getText() );
+        Product_Name.setText(": " + ProductName);
+        product_price.setText("  " + df.format(Math.round(discount_price)));
+        discountprice.setText(": " + df.format(Math.round(price)));
+        productsize.setText(": " + product_size + " " + Product_uom);
+        gst_price.setText(": " + gstprice);
+        instock.setText(": " + Available_quantity);
+        Log.e("finalamount ", final_amount);
+        if (final_amount.equalsIgnoreCase("null") || final_amount.equalsIgnoreCase(discount_price + "")) {
+            Log.e("finalamount ", final_amount);
+            Log.e("price====381", product_price.getText() + "=====" + discountprice.getText());
             product_price.setVisibility(View.GONE);
-        }
-        else {
-            Log.e("price====385",product_price.getText()+"====="+discountprice.getText() );
+        } else {
+            Log.e("price====385", product_price.getText() + "=====" + discountprice.getText());
             product_price.setVisibility(View.VISIBLE);
             product_price.setPaintFlags(product_price.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
         }
         // holder.actual_amt.setText(mContext.getString(R.string.Rs) + finaldiscount);
-        Log.e("Description==273", Description + "price=="+ price + discount_price +product_size + gstprice);
+        Log.e("Description==273", Description + "price==" + price + discount_price + product_size + gstprice);
         popup.setContentView(layout);
         // Set content width and height
         popup.setHeight(WindowManager.LayoutParams.WRAP_CONTENT);
@@ -489,7 +488,8 @@ public class ModelEdibleAdapter extends RecyclerView.Adapter<ModelEdibleAdapter.
     }
 
     class ViewHolder extends RecyclerView.ViewHolder {
-        public ImageView imageView; NetworkImageView imageView2;
+        public ImageView imageView;
+        NetworkImageView imageView2;
         public TextView currentFoodName,
                 currentCost,
                 quantityText,
@@ -517,7 +517,7 @@ public class ModelEdibleAdapter extends RecyclerView.Adapter<ModelEdibleAdapter.
                     R.id.desc);
             size = (TextView) itemView.findViewById(
                     R.id.size);
-            card_view =(CardView) itemView.findViewById(
+            card_view = (CardView) itemView.findViewById(
                     R.id.card_view);
         }
     }

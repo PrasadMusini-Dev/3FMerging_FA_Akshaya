@@ -640,6 +640,14 @@ String clustername;
             txtTitle.setTextColor(getColor(R.color.red));
             lty.addView(txtTitle);
 
+
+            TextView txColon = new TextView(this);
+            txColon.setText(" : ");
+            txColon.setLayoutParams(new LinearLayout.LayoutParams(
+                    0,
+                    LinearLayout.LayoutParams.WRAP_CONTENT, 0.1f));
+            lty.addView(txColon);
+
             TextView txtitem = new TextView(this);
             txtitem.setText(displayList.get(i).getValue());
             txtitem.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);

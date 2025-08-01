@@ -170,6 +170,14 @@ public class BaseActivity extends AppCompatActivity {
             txtTitle.setTextColor(getColor(R.color.red));
             lty.addView(txtTitle);
 
+
+            TextView txColon = new TextView(this);
+            txColon.setText(" : ");
+            txColon.setLayoutParams(new LinearLayout.LayoutParams(
+                    0,
+                    LinearLayout.LayoutParams.WRAP_CONTENT, 0.1f));
+            lty.addView(txColon);
+
             TextView txtitem = new TextView(this);
             txtitem.setText(msg.get(i).getValue());
             txtitem.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
@@ -180,8 +188,6 @@ public class BaseActivity extends AppCompatActivity {
 
 
             lty.addView(txtitem);
-            //  lty.setGravity(View.FOCUS_LEFT);
-
             layout.addView(lty);
         }
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
@@ -195,9 +201,6 @@ public class BaseActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 alertDialog.dismiss();
-
-
-             //   updateResources(getApplicationContext(), "en-US");
                 SharedPrefsData.putBool(getApplicationContext(), Constants.IS_Former_LOGIN, false);
                 Intent intent = new Intent(getApplicationContext(), HomeActivity.class);
                 intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
@@ -209,9 +212,7 @@ public class BaseActivity extends AppCompatActivity {
 
             }
         });
-
     }
-    //endregion
 
 }
 

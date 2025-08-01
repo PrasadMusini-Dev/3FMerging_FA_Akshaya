@@ -523,7 +523,7 @@ public class vendor_transport_Activity extends BaseActivity implements DatePicke
 //
                                     //   Log.d(TAG, "------ analysis ------ >> get selected_name in String(): " );
 
-                                    showSuccessDialog(displayList, getResources().getString(R.string.success_vendortrans));
+                                    showSuccessDialog(displayList, getResources().getString(R.string.ffb_transport_success));
                                 }
                             }, 300);
                         } else {

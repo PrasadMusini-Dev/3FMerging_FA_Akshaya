@@ -644,6 +644,7 @@
 
     <string name="driver_name">Driver Name</string>
 
+    <string name="ffb_transport_success">FFB Transport Request Submitted Successfully</string>
     <string name="vehicle_Number">Vehicle Number</string>
 
     <string name="collection">FFB Collections</string>

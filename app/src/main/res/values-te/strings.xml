@@ -1041,6 +1041,7 @@
     <string name="edibleoil">Edible Oil</string>
     <string name="Categorytype">Category Type</string>
     <string name="success_vendortrans">Vendor transport Request Submitted Successfully</string>
+    <string name="ffb_transport_success">FFB Transport Request Submitted Successfully</string>
     <string name="selectedplanname">Paln Name</string>
     <string name="validitydays">validity Days</string>
     <string name="cost">Cost (MT)</string>
