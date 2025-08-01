@@ -6,8 +6,9 @@ public interface APIConstantURL {
 //public static  final  String LOCAL_URL="http://103.241.144.240:9098/api/";
 //public static  final  String LOCAL_URL="http://103.241.144.240:9096/api/";
 
+//    public static  final String LOCAL_URL = "http://3.108.135.34/3FAkshaya_UAT/API/api/"; // AWS UAT
 public static  final String LOCAL_URL="http://182.18.157.215/3FAkshaya/API/api/";//test local
-
+//
     //String LookUpCategory = "GetActiveLookUp/9";
     String Login = "User/Login";
     String banner ="Banner";
@@ -15,6 +16,7 @@ public static  final String LOCAL_URL="http://182.18.157.215/3FAkshaya/API/api/"
     String Recommede_plots ="Farmer/GetActivePlotsByFarmerCode/";
     String canRaiseRequestVendorTransport = "RequestHeader/CanRaiseRequest/";
     String getFFBTransportRatesByZoneId = "VendorTransportRequest/GetFFBTransportRatesByZoneId/";
+
     String Farmer_ID_CHECK ="farmer/SendOTP/";
     String Farmer_otp ="Farmer/";
     String quickpay_otp ="QuickPayRequest/IsQuickPayValid/";

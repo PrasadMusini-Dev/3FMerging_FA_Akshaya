@@ -103,6 +103,7 @@ public class transport_plotadapter extends RecyclerView.Adapter<transport_plotad
                 intent.putExtra("plotarea",    selected_palm);
                 intent.putExtra("plotVillage",    holder.textViewLocation.getText());
                 intent.putExtra("farmerCode",    holder.farmer_Code.getText());
+                intent.putExtra("farmerName",    recomm_Set.get(position).getFarmerName());
                 intent.putExtra("landMark",    holder.landmark.getText());
                 intent.putExtra("status",    holder.textViewstatus.getText());
                 intent.putExtra("plotMandal",    holder.plot_Mandal.getText());

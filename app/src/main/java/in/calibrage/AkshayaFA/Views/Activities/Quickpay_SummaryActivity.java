@@ -380,6 +380,7 @@ public class Quickpay_SummaryActivity extends BaseActivity {
         requestModel.setFarmerName(Farmername);
         requestModel.setOtp(4);
         requestModel.setPhoneNumbers(Mobile_number);
+        Log.d("zzz", requestModel.toString());
         return new Gson().toJsonTree(requestModel).getAsJsonObject();
 
     }
@@ -406,8 +407,9 @@ public class Quickpay_SummaryActivity extends BaseActivity {
             @Override
             public void onClick(View v) {
                 if (pinEntry.getText() != null & pinEntry.getText().toString().trim() != "" & !TextUtils.isEmpty(pinEntry.getText())) {
-                    if (isOnline())
-                        IsQuickPayValid();
+                    if (isOnline()){
+//                        IsQuickPayValid();
+                    }
                     else {
                         showDialog(Quickpay_SummaryActivity.this, getResources().getString(R.string.Internet));
                     }

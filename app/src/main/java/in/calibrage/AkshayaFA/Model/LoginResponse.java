@@ -379,5 +379,33 @@ public class LoginResponse {
             this.updatedDate = updatedDate;
         }
 
+        @Override
+        public String toString() {
+            return "UserInfos{" +
+                    "id=" + id +
+                    ", userId='" + userId + '\'' +
+                    ", firstName='" + firstName + '\'' +
+                    ", middleName='" + middleName + '\'' +
+                    ", lastName='" + lastName + '\'' +
+                    ", fullName='" + fullName + '\'' +
+                    ", userName='" + userName + '\'' +
+                    ", password='" + password + '\'' +
+                    ", roleId=" + roleId +
+                    ", roleName='" + roleName + '\'' +
+                    ", activityRights='" + activityRights + '\'' +
+                    ", managerId=" + managerId +
+                    ", managerName=" + managerName +
+                    ", contactNumber='" + contactNumber + '\'' +
+                    ", mobileNumber='" + mobileNumber + '\'' +
+                    ", email='" + email + '\'' +
+                    ", userCode='" + userCode + '\'' +
+                    ", employeeCode='" + employeeCode + '\'' +
+                    ", isActive=" + isActive +
+                    ", createdByUserId=" + createdByUserId +
+                    ", createdDate='" + createdDate + '\'' +
+                    ", updatedByUserId=" + updatedByUserId +
+                    ", updatedDate='" + updatedDate + '\'' +
+                    '}';
+        }
     }
 }

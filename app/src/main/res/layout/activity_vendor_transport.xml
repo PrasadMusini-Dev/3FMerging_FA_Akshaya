@@ -390,42 +390,7 @@
             android:visibility="gone"
             android:orientation="vertical">
 
-
-            <!--     Transport Fixed Rate/Request (Rs)     -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="6dp"
-                android:paddingHorizontal="6dp"
-                android:orientation="horizontal"
-                android:weightSum="10">
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="5"
-                    style="@style/WhiteSemiBoldText"
-                    android:text="Transport Fixed Rate/Request (Rs)" />
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text=":"
-                    android:textAlignment="center"
-                    style="@style/WhiteSemiBoldText" />
-
-                <TextView
-                    android:id="@+id/tvTransportFixedRate"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="4"
-                    android:text=""
-                    style="@style/WhiteSemiBoldText" />
-
-            </LinearLayout>
-
-            <!--        Rate/Ton    -->
+            <!--   1. Received Qty (MT)    -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -439,41 +404,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="5"
-                    android:text="Rate/Ton (Rs)" />
-
-                <TextView
-                    style="@style/WhiteSemiBoldText"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text=":"
-                    android:textAlignment="center" />
-
-                <TextView
-                    android:id="@+id/tvRate"
-                    style="@style/WhiteSemiBoldText"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="4"
-                    android:text="" />
-
-            </LinearLayout>
-
-            <!--    Received Qty (MT)    -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="6dp"
-                android:orientation="horizontal"
-                android:paddingHorizontal="6dp"
-                android:weightSum="10">
-
-                <TextView
-                    style="@style/WhiteSemiBoldText"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="5"
-                    android:text="Received Qty (MT)" />
+                    android:text="@string/total_expected_quantity" />
 
                 <TextView
                     style="@style/WhiteSemiBoldText"
@@ -493,8 +424,7 @@
 
             </LinearLayout>
 
-
-            <!--    Total Transport Cost    -->
+            <!--      2. Rate/Ton    -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -508,7 +438,41 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="5"
-                    android:text="Total Transport Cost" />
+                    android:text="@string/vendor_rate_per_mt" />
+
+                <TextView
+                    style="@style/WhiteSemiBoldText"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text=":"
+                    android:textAlignment="center" />
+
+                <TextView
+                    android:id="@+id/tvRate"
+                    style="@style/WhiteSemiBoldText"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="4"
+                    android:text="" />
+
+            </LinearLayout>
+
+            <!--    3. Total Transport Cost    -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:orientation="horizontal"
+                android:paddingHorizontal="6dp"
+                android:weightSum="10">
+
+                <TextView
+                    style="@style/WhiteSemiBoldText"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="5"
+                    android:text="@string/vendor_cost" />
 
                 <TextView
                     style="@style/WhiteSemiBoldText"
@@ -528,8 +492,7 @@
 
             </LinearLayout>
 
-
-            <!--    Total FFB Transport Cost (Rs)   -->
+            <!--    4. Transport Fixed Rate/Request (Rs)     -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -543,7 +506,41 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="5"
-                    android:text="Total FFB Transport Cost (Rs)" />
+                    android:text="@string/transaction_rate_per_request" />
+
+                <TextView
+                    style="@style/WhiteSemiBoldText"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text=":"
+                    android:textAlignment="center" />
+
+                <TextView
+                    android:id="@+id/tvTransportFixedRate"
+                    style="@style/WhiteSemiBoldText"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="4"
+                    android:text="" />
+
+            </LinearLayout>
+
+            <!--   5. Total FFB Transport Cost (Rs)   -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:orientation="horizontal"
+                android:paddingHorizontal="6dp"
+                android:weightSum="10">
+
+                <TextView
+                    style="@style/WhiteSemiBoldText"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="5"
+                    android:text="@string/totalTransportCost2" />
 
                 <TextView
                     style="@style/WhiteSemiBoldText"
@@ -563,71 +560,6 @@
 
             </LinearLayout>
 
-<!--            &lt;!&ndash;    Conveyance Fee (Rs)/MT   &ndash;&gt;
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="6dp"
-                android:orientation="horizontal"
-                android:paddingHorizontal="6dp"
-                android:weightSum="10">
-
-                <TextView
-                    style="@style/WhiteSemiBoldText"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="5"
-                    android:text="Conveyance Fee (Rs)/MT" />
-
-                <TextView
-                    style="@style/WhiteSemiBoldText"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text=":"
-                    android:textAlignment="center" />
-
-                <TextView
-                    android:id="@+id/tvConveyanceFee"
-                    style="@style/WhiteSemiBoldText"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="4"
-                    android:text="" />
-            </LinearLayout>
-
-            &lt;!&ndash;    Total Conveyance Fee (Rs)   &ndash;&gt;
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="6dp"
-                android:orientation="horizontal"
-                android:paddingHorizontal="6dp"
-                android:weightSum="10">
-
-                <TextView
-                    style="@style/WhiteSemiBoldText"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="5"
-                    android:text="Total Conveyance Fee (Rs)" />
-
-                <TextView
-                    style="@style/WhiteSemiBoldText"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text=":"
-                    android:textAlignment="center" />
-
-                <TextView
-                    android:id="@+id/tvTotalConveyanceFee"
-                    style="@style/WhiteSemiBoldText"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="4"
-                    android:text="" />
-            </LinearLayout>-->
 
             <!--    Net Transporter Payment (Rs)   -->
             <LinearLayout
@@ -636,6 +568,7 @@
                 android:layout_marginBottom="6dp"
                 android:orientation="horizontal"
                 android:paddingHorizontal="6dp"
+                android:visibility="gone"
                 android:weightSum="10">
 
                 <TextView
@@ -665,18 +598,67 @@
 
         </LinearLayout>
 
+        <!--        Terms and Conditions-->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginVertical="5dp"
+            android:orientation="horizontal">
+
+            <CheckBox
+                android:id="@+id/quickPayCheckBox"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentLeft="true"
+                android:layout_centerInParent="true"
+                android:fontFamily="@font/hind_semibold"
+                android:text="@string/i_have_agree"
+                android:textColor="@color/colorOrange"
+                android:textSize="16dp" />
+
+            <TextView
+                android:id="@+id/terms"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:layout_marginStart="@dimen/margin_5"
+                android:layout_toRightOf="@+id/checkBox"
+                android:fontFamily="@font/hind_semibold"
+                android:text="Terms and Conditions"
+                android:textColor="@color/colorOrange"
+                android:textSize="16dp"
+
+                />
+
+        </LinearLayout>
+
         <!--   End   -->
+        <!--        <Button-->
+        <!--            android:id="@+id/req_vendortransport"-->
+        <!--            style="@style/Common_Button"-->
+        <!--            android:layout_width="wrap_content"-->
+        <!--            android:layout_height="wrap_content"-->
+        <!--            android:layout_below="@+id/checkBox"-->
+        <!--            android:layout_gravity="center"-->
+        <!--            android:layout_marginBottom="@dimen/margin_10"-->
+        <!--            android:fontFamily="@font/hind_semibold"-->
+        <!--            android:padding="@dimen/margin_15"-->
+        <!--            android:text="@string/submit_req" />-->
+
+
         <Button
             android:id="@+id/req_vendortransport"
-            style="@style/Common_Button"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_below="@+id/checkBox"
             android:layout_gravity="center"
+            android:layout_marginTop="5dp"
             android:layout_marginBottom="@dimen/margin_10"
+            android:background="@drawable/button_bg"
             android:fontFamily="@font/hind_semibold"
-            android:padding="@dimen/margin_15"
-            android:text="@string/submit_req" />
+            android:paddingHorizontal="20dp"
+            android:paddingVertical="15dp"
+            android:text="@string/submit_req"
+            android:textColor="@color/colorOrange" />
 
     </LinearLayout>
 </RelativeLayout>

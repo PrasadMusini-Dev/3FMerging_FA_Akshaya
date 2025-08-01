@@ -7,8 +7,6 @@
     android:background="@drawable/shape"
     tools:context="in.calibrage.AkshayaFA.Views.Activities.Main2Activity">
 
-
-
         <androidx.appcompat.widget.Toolbar
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
@@ -474,7 +472,7 @@
 
                          <ImageView
                              style="@style/Common_image"
-                             android:src="@drawable/transport_new" />
+                             android:src="@drawable/transport_new_up2" />
 
                          <TextView
                              style="@style/Common_textView"
@@ -555,7 +553,7 @@
 
                         <ImageView
                             style="@style/Common_image"
-                            android:src="@drawable/transport_new" />
+                            android:src="@drawable/transport_new2" />
 
                         <TextView
                             style="@style/Common_textView"

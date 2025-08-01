@@ -61,4 +61,14 @@ public class AddQuickPayOTP {
         this.createdByUserId = createdByUserId;
     }
 
+    @Override
+    public String toString() {
+        return "AddQuickPayOTP{" +
+                "farmerCode='" + farmerCode + '\'' +
+                ", farmerName='" + farmerName + '\'' +
+                ", phoneNumbers='" + phoneNumbers + '\'' +
+                ", otp=" + otp +
+                ", createdByUserId=" + createdByUserId +
+                '}';
+    }
 }

@@ -182,8 +182,6 @@
             android:padding="@dimen/margin_15"
             android:layout_marginBottom="@dimen/margin_10"
             android:text="@string/submit_req"
-
-
             />
 
     </LinearLayout>

@@ -35,8 +35,24 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1" />
+
+    <TextView
+        android:id="@+id/emptyTextView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:layout_marginBottom="150dp"
+        android:text="No Memberships are Found"
+        android:textAlignment="center"
+        android:visibility="gone"
+        android:textColor="@color/colorAccent"
+        android:textSize="@dimen/text_size_20"
+        />
+
+
     <!-- Bottom Description -->
     <LinearLayout
+        android:id="@+id/bottomDescriptionLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
@@ -101,22 +117,38 @@
         </LinearLayout>
 
 
+<!--        <Button-->
+<!--            android:id="@+id/subscribeButton"-->
+<!--            android:layout_width="wrap_content"-->
+<!--            android:layout_height="48dp"-->
+<!--            android:text="Subscribe"-->
+<!--            android:layout_gravity="end"-->
+<!--            android:textSize="16sp"-->
+<!--            android:textColor="@android:color/black"-->
+<!--            android:background="@drawable/button_background"-->
+<!--            android:textAllCaps="false"-->
+<!--            style="?android:attr/borderlessButtonStyle" />-->
+
         <Button
             android:id="@+id/subscribeButton"
+            android:fontFamily="@font/hind_semibold"
+            android:layout_marginTop="5dp"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/checkBox"
             android:layout_width="wrap_content"
-            android:layout_height="48dp"
-            android:text="Subscribe"
             android:layout_gravity="end"
-            android:textSize="16sp"
-            android:textColor="@android:color/black"
-            android:background="@drawable/button_background"
-            android:textAllCaps="false"
-            style="?android:attr/borderlessButtonStyle" />
+            android:background="@drawable/button_bg"
+            android:textColor="@color/colorOrange"
+            android:padding="@dimen/margin_15"
+            android:layout_marginBottom="@dimen/margin_10"
+            android:text="Subscribe"
+            />
 
     </LinearLayout>
 
 <!--    <TextView-->
 <!--        android:id="@+id/bottomTitle"-->
+<!--    style="@style/Common_Button"-->
 <!--        android:layout_width="wrap_content"-->
 <!--        android:layout_height="wrap_content"-->
 <!--        android:text="Choose a Membership Plan"-->

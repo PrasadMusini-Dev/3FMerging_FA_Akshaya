@@ -30,6 +30,7 @@ import android.widget.Toast;
 import androidx.activity.EdgeToEdge;
 import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -102,7 +103,7 @@ public class vendor_transport_Activity extends BaseActivity implements DatePicke
     CheckBox checkbox, check_box;
     RelativeLayout checkpole;
     String currentDate;
-    String plot_id, interCrops, location, clustername, farmerCode, plotMandal, plotState, plotDistrict, landmarkCode, reformattedDate, status, plantationdate,
+    String plot_id, interCrops, location, clustername, farmerCode, farmerName, plotMandal, plotState, plotDistrict, landmarkCode, reformattedDate, status, plantationdate,
             finalAmount, plantation_date;
     EditText expquantatity;
     Integer statusTypeId;
@@ -121,6 +122,7 @@ public class vendor_transport_Activity extends BaseActivity implements DatePicke
     Calendar calendar;
     boolean ownPole = false;
     int diff, zoneId;
+    CheckBox quickPayCheckBox;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -146,6 +148,7 @@ public class vendor_transport_Activity extends BaseActivity implements DatePicke
                 Log.e("plot_Age===", plot_Age + "");
                 location = extras.getString("plotVillage");
                 farmerCode = extras.getString("farmerCode");
+                farmerName = extras.getString("farmerName");
                 landmarkCode = extras.getString("landMark");
                 plotMandal = extras.getString("plotMandal");
                 plotState = extras.getString("plotState");
@@ -224,7 +227,7 @@ public class vendor_transport_Activity extends BaseActivity implements DatePicke
                         }
                     }
 
-                    Log.e("xxx", (quantity != null) + " | " + (mVendorTransportRatesModel != null) );
+                    Log.e("xxx", (quantity != null) + " | " + (mVendorTransportRatesModel != null));
 
                     if (quantity != null && mVendorTransportRatesModel != null) {
                         tvTransportFixedRate.setText(String.format("%.2f", mVendorTransportRatesModel.getRequestRate()));
@@ -240,6 +243,41 @@ public class vendor_transport_Activity extends BaseActivity implements DatePicke
                 } else {
                     transportRatesLayout.setVisibility(View.GONE);
                 }
+            }
+        });
+
+        quickPayCheckBox.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+                if (isChecked) {
+                    if (pref_date.getText().toString().matches("")) {
+                        // Prevent checking the box
+                        buttonView.setChecked(false);
+                        showDialog(vendor_transport_Activity.this, "Please Select Preferred Date");
+                    } else if (expquantatity.getText().toString().matches("")) {
+                        // Prevent checking the box
+                        buttonView.setChecked(false);
+                        showDialog(vendor_transport_Activity.this, "Please Enter Excepted Quantity");
+                    } else {
+                        // Proceed normally
+                        buttonView.setChecked(true);
+                        showCustomDialog();
+                    }
+                } else {
+                    showDialog(vendor_transport_Activity.this, "Please Accept the Terms and Conditions");
+                }
+
+                if (!(pref_date.getText().toString().matches("")) && !(expquantatity.getText().toString().matches("")) && quickPayCheckBox.isChecked()) {
+                    setSubscribeBtnStyle(true);
+                } else {
+                    setSubscribeBtnStyle(false);
+                }
+//                if ((pref_date.getText().toString().matches("")) && (expquantatity.getText().toString().matches("")) && quickPayCheckBox.isChecked()) {
+//                    Log.d("xxx", ((pref_date.getText().toString().matches("")) && (expquantatity.getText().toString().matches(""))) + " | " +  (!quickPayCheckBox.isChecked()));
+//                    setSubscribeBtnStyle(true);
+//                } else {
+//                    setSubscribeBtnStyle(false);
+//                }
             }
         });
 
@@ -333,23 +371,64 @@ public class vendor_transport_Activity extends BaseActivity implements DatePicke
             @Override
             public void onClick(View view) {
 
-
-//
-                if (validations()) {
-
-                    if (isOnline())
-                        AddvendortransportRequestHeader();
-                    else {
-                        showDialog(vendor_transport_Activity.this, getResources().getString(R.string.Internet));
-                        //Toast.makeText(LoginActivity.this, "Please Check Internet Connection ", Toast.LENGTH_SHORT).show();
+                if ((!(pref_date.getText().toString().matches("")) && !(expquantatity.getText().toString().matches("")) && quickPayCheckBox.isChecked())) {
+                    if (quickPayCheckBox.isChecked()) {
+                        if (isOnline())
+                            AddvendortransportRequestHeader();
+                        else {
+                            showDialog(vendor_transport_Activity.this, getResources().getString(R.string.Internet));
+                            //Toast.makeText(LoginActivity.this, "Please Check Internet Connection ", Toast.LENGTH_SHORT).show();
+                        }
+                    } else {
+                        showDialog(vendor_transport_Activity.this, "Please Accept the Terms and Conditions");
                     }
-
-                    //
                 }
-
             }
 
 
+        });
+
+    }
+
+    private void setSubscribeBtnStyle(boolean value) {
+        if (value) {
+            button_submit.setBackgroundResource(R.drawable.button_bg);
+
+            button_submit.setTextColor(ContextCompat.getColor(this, R.color.colorOrange));
+
+        } else {
+            button_submit.setBackgroundResource(R.drawable.custom_btn_style);
+
+            button_submit.setTextColor(ContextCompat.getColor(this, R.color.text_dark_gray));
+
+        }
+    }
+
+    private void showCustomDialog() {
+        final Dialog dialog = new Dialog(this);
+        // Include dialog.xml file
+        dialog.setContentView(R.layout.loan_dialog);
+        // Set dialog title
+        dialog.setTitle("Custom Dialog");
+
+        TextView ok = (TextView) dialog.findViewById(R.id.ok);
+
+        TextView getTerms = (TextView) dialog.findViewById(R.id.txtclose);
+        EditText content = (EditText) dialog.findViewById(R.id.measurement);
+        content.setText(R.string.vendor_transport_terms_and_conditions);
+
+        dialog.show();
+        ok.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                dialog.dismiss();
+            }
+        });
+        getTerms.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                dialog.dismiss();
+            }
         });
 
     }
@@ -392,10 +471,10 @@ public class vendor_transport_Activity extends BaseActivity implements DatePicke
     }
 
 
-
     private void AddvendortransportRequestHeader() {
         mdilogue.show();
         JsonObject object = transReuestobject();
+        Log.d("www", "Request Object: " + object.toString());
         ApiService service = ServiceFactory.createRetrofitService(this, ApiService.class);
         mSubscription = service.postvendorLatrans(object)
                 .subscribeOn(Schedulers.newThread())
@@ -460,8 +539,8 @@ public class vendor_transport_Activity extends BaseActivity implements DatePicke
     private JsonObject transReuestobject() {
         TransportvendorRequest requestModel = new TransportvendorRequest();
 
-        requestModel.setFarmerCode(Farmer_code);
-        requestModel.setFarmerName(Farmer_name); // or SharedPrefsData.getusername(this)
+        requestModel.setFarmerCode(farmerCode);
+        requestModel.setFarmerName(farmerName); // or SharedPrefsData.getusername(this)
         requestModel.setPlotCode(plot_id);
         requestModel.setPlotVillage(location);
         requestModel.setPalmArea(plot_Age);
@@ -470,7 +549,7 @@ public class vendor_transport_Activity extends BaseActivity implements DatePicke
         requestModel.setClusterId(clusterId);
         requestModel.setStateCode(statecode);
         requestModel.setStateName(statename);
-        requestModel.setExpectedQuantity(expquantatity.getText() + " "); // Make sure expectedQty is declared and assigned
+        requestModel.setExpectedQuantity(expquantatity.getText().toString());
         requestModel.setPreferredDate(reformattedDate);
         requestModel.setActive(true);
         requestModel.setCreatedByUserId(User_id);
@@ -483,16 +562,31 @@ public class vendor_transport_Activity extends BaseActivity implements DatePicke
 
 
     private boolean validations() {
-        if (expquantatity.getText().toString().matches("")) {
-            // Toasty.error(LabourActivity.this, "Please Select the Date", Toast.LENGTH_SHORT).show();
-            showDialog(vendor_transport_Activity.this, getResources().getString(R.string.enterquantity));
-            return false;
+        if (quickPayCheckBox.isChecked()) {
+            if (expquantatity.getText().toString().matches("")) {
+                // Toasty.error(LabourActivity.this, "Please Select the Date", Toast.LENGTH_SHORT).show();
+                showDialog(vendor_transport_Activity.this, getResources().getString(R.string.enterquantity));
+                return false;
+            }
+            if (pref_date.getText().toString().matches("")) {
+                // Toasty.error(LabourActivity.this, "Please Select the Date", Toast.LENGTH_SHORT).show();
+                showDialog(vendor_transport_Activity.this, getResources().getString(R.string.date_selectiomn));
+                return false;
+            }
+        } else {
+//                    Toast.makeText(this, "Please Accept the Terms and Conditions", Toast.LENGTH_SHORT).show();
+            showDialog(vendor_transport_Activity.this, "Please Accept the Terms and Conditions");
         }
-        if (pref_date.getText().toString().matches("")) {
-            // Toasty.error(LabourActivity.this, "Please Select the Date", Toast.LENGTH_SHORT).show();
-            showDialog(vendor_transport_Activity.this, getResources().getString(R.string.date_selectiomn));
-            return false;
-        }
+//        if (expquantatity.getText().toString().matches("")) {
+//            // Toasty.error(LabourActivity.this, "Please Select the Date", Toast.LENGTH_SHORT).show();
+//            showDialog(vendor_transport_Activity.this, getResources().getString(R.string.enterquantity));
+//            return false;
+//        }
+//        if (pref_date.getText().toString().matches("")) {
+//            // Toasty.error(LabourActivity.this, "Please Select the Date", Toast.LENGTH_SHORT).show();
+//            showDialog(vendor_transport_Activity.this, getResources().getString(R.string.date_selectiomn));
+//            return false;
+//        }
 
         return true;
     }
@@ -541,6 +635,7 @@ public class vendor_transport_Activity extends BaseActivity implements DatePicke
 //        tvConveyanceFee = (TextView) findViewById(R.id.tvConveyanceFee);
 //        tvTotalConveyanceFee = (TextView) findViewById(R.id.tvTotalConveyanceFee);
         tvNetTransporterPayment = (TextView) findViewById(R.id.tvNetTransporterPayment);
+        quickPayCheckBox = (CheckBox) findViewById(R.id.quickPayCheckBox);
 
 
         calendar = Calendar.getInstance();
@@ -557,6 +652,17 @@ public class vendor_transport_Activity extends BaseActivity implements DatePicke
 
         fetchTransportRatesByZoneId(zoneId);
 
+        if ((pref_date.getText().toString().matches("")) && (expquantatity.getText().toString().matches(""))) {
+            quickPayCheckBox.setChecked(false);
+        } else {
+            quickPayCheckBox.setChecked(true);
+        }
+        Log.d("xxx", ((pref_date.getText().toString().matches("")) && (expquantatity.getText().toString().matches(""))) + " | " + (!quickPayCheckBox.isChecked()));
+        if (!(pref_date.getText().toString().matches("")) && !(expquantatity.getText().toString().matches("")) && quickPayCheckBox.isChecked()) {
+            setSubscribeBtnStyle(true);
+        } else {
+            setSubscribeBtnStyle(false);
+        }
     }
 
     @Override

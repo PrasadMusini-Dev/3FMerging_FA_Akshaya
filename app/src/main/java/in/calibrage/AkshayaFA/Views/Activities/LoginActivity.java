@@ -168,7 +168,7 @@ public class LoginActivity extends BaseActivity {
                                     SharedPrefsData.putBool(LoginActivity.this, Constants.IS_LOGIN, true);
                                     SharedPrefsData.saveCreatedUser(LoginActivity.this, loginResponse);
                                     SharedPrefsData.getInstance(LoginActivity.this).updateStringValue(LoginActivity.this, Constants.createduser_ID, loginResponse.getResult().getUserInfos().getId()+"");
-                                    Log.e("created_useid==", loginResponse.getResult().getUserInfos().getId()+"");
+                                    Log.e("created_useid==", loginResponse.toString());
                                     startActivity(new Intent(getApplicationContext(), HomeActivity.class));
                                     finish();
                                 }
