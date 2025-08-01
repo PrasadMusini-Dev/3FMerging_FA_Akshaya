@@ -968,14 +968,10 @@ public class Quickpay_SummaryActivity extends BaseActivity {
                             result = quickPayResponce.getResult();
                             Log.e("result===", result);
                             showSuccesspdf(result);
-
                         } else {
                             showDialog(Quickpay_SummaryActivity.this, quickPayResponce.getEndUserMessage());
                         }
-
                     }
-
-
                 });
 
     }
