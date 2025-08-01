@@ -531,11 +531,18 @@ Log.e("bankdetails==", String.valueOf(bankdetails));
     }
 
 
-    @Override
-    public void onResume() {
-        super.onResume();
-        getContext().registerReceiver(mNotificationReceiver, new IntentFilter("KEY"));
-    }
+//    @Override
+//    public void onResume() {
+//        super.onResume();
+//        getContext().registerReceiver(mNotificationReceiver, new IntentFilter("KEY"));
+//    }
+        @Override
+        public void onResume() {
+            super.onResume();
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                getContext().registerReceiver(mNotificationReceiver, new IntentFilter("KEY"), Context.RECEIVER_NOT_EXPORTED);
+            }
+        }
 
     @Override
     public void onPause() {

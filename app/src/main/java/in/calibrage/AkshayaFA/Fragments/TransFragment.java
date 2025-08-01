@@ -6,6 +6,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.SharedPreferences;
+import android.os.Build;
 import android.os.Bundle;
 
 import android.util.Log;
@@ -279,10 +280,17 @@ public class TransFragment extends BaseFragment {
         return new Gson().toJsonTree(requestModel).getAsJsonObject();
     }
 
+//    @Override
+//    public void onResume() {
+//        super.onResume();
+//        getContext().registerReceiver(mNotificationReceiver, new IntentFilter("KEY"));
+//    }
     @Override
     public void onResume() {
         super.onResume();
-        getContext().registerReceiver(mNotificationReceiver, new IntentFilter("KEY"));
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            getContext().registerReceiver(mNotificationReceiver, new IntentFilter("KEY"), Context.RECEIVER_NOT_EXPORTED);
+        }
     }
 
     @Override

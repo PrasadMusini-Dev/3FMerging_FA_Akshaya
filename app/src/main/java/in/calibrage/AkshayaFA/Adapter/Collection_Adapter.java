@@ -266,7 +266,8 @@ public class Collection_Adapter extends RecyclerView.Adapter<Collection_Adapter.
                               //  Picasso.with(mContext).load(getCollectionInfoById.getResult().getReceiptImg()).error(R.drawable.ic_user).into(photoView);
                                 PhotoView photoView = mView.findViewById(R.id.imageView);
                                 TextView cancel =mView.findViewById(R.id.cancel);
-                                if(getCollectionInfoById.getResult().getReceiptImg()!=null)
+//                                if(getCollectionInfoById.getResult().getReceiptImg() != null && getCollectionInfoById.getResult().getReceiptImg().equals("null"))
+                                if (getCollectionInfoById.getResult() != null && getCollectionInfoById.getResult().getReceiptImg() != null && !"null".equalsIgnoreCase(getCollectionInfoById.getResult().getReceiptImg().trim()))
                                     Picasso.with(mContext).load(getCollectionInfoById.getResult().getReceiptImg()).error(R.drawable.ic_user).placeholder( R.drawable.progress_animation).into(photoView);
                               //  Picasso.with(mContext).load(getCollectionInfoById.getResult().getReceiptImg()).error(R.drawable.ic_user).into(photoView);
                                 else
