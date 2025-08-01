@@ -150,12 +150,10 @@ public class MembershipPlanActivity extends BaseActivity {
                             showDialog(MembershipPlanActivity.this, getResources().getString(R.string.Internet));
                         }
                     } else {
-//                    Toast.makeText(this, "Please Accept the Terms and Conditions", Toast.LENGTH_SHORT).show();
                         showDialog(MembershipPlanActivity.this, "Please Accept the Terms and Conditions");
                     }
                     // Perform subscription action here
                 } else {
-//                Toast.makeText(this, "Please Select a Plan", Toast.LENGTH_SHORT).show();
                     showDialog(MembershipPlanActivity.this, "Please Select a Plan");
                 }
             } else {
@@ -235,7 +233,7 @@ public class MembershipPlanActivity extends BaseActivity {
                     if (isOnline()){
                         IsQuickPayValid();
 
-                        Toast.makeText(MembershipPlanActivity.this, "Entered OTP: "+ pinEntry.getText(), Toast.LENGTH_SHORT).show();
+//                        Toast.makeText(MembershipPlanActivity.this, "Entered OTP: "+ pinEntry.getText(), Toast.LENGTH_SHORT).show();
                     }
                     else {
                         showDialog(MembershipPlanActivity.this, getResources().getString(R.string.Internet));

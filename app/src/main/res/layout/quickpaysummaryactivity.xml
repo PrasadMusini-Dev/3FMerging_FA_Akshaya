@@ -454,9 +454,9 @@
                 </LinearLayout>
 
                 <Button
+                    android:id="@+id/buttonConfirm"
                     android:layout_gravity="center"
                     android:gravity="center"
-                    android:id="@+id/buttonConfirm"
                     style="@style/Common_Button"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"

@@ -20,6 +20,9 @@ import android.widget.Toast;
 
 import java.io.IOException;
 import java.text.SimpleDateFormat;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.Date;
 import java.util.Locale;
 
@@ -370,6 +373,7 @@ public class OtpActivity extends BaseActivity {
         requestObj.addProperty("farmerCode", farmerCode);
         requestObj.add("fromDate", null);
         requestObj.add("toDate", null);
+        Log.d("xxx 1", requestObj.toString());
 
         ApiService service = ServiceFactory.createRetrofitService(this, ApiService.class);
         mSubscription = service.checkQuickPaySubscription(requestObj)
@@ -390,7 +394,11 @@ public class OtpActivity extends BaseActivity {
                     @Override
                     public void onNext(QuickPaySubscriptionResponse response) {
                         mdilogue.dismiss();
-                        if (response.isSuccess && response.listResult != null && !response.listResult.isEmpty()) {
+                        QuickPaySubscriptionModel mQuickPaySubscriptionModel = response.listResult.get(0);
+
+                        boolean isValid = isDateValid(mQuickPaySubscriptionModel.getExpiryDate());
+//                        if (response.isSuccess && response.listResult != null && !response.listResult.isEmpty()) {
+                        if (response != null && response.isSuccess && response.listResult != null && !response.listResult.isEmpty() && isValid) {
                             QuickPaySubscriptionModel model = response.listResult.get(0);
                             if (model.getActive()) {
                                 navigateToActivity2(ActiveMemberActivity.class, farmerCode);
@@ -403,6 +411,22 @@ public class OtpActivity extends BaseActivity {
                         }
                     }
                 });
+    }
+
+    public static boolean isDateValid(String expiryDateString) {
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss");
+                LocalDate expiryDate = LocalDateTime.parse(expiryDateString, formatter).toLocalDate();
+                LocalDate currentDate = LocalDate.now();
+
+                return !expiryDate.isBefore(currentDate); // true if today or future
+            }
+        } catch (Exception e) {
+            Log.d("www catch", e.toString());
+            e.printStackTrace();
+        }
+        return false;
     }
 
     private void navigateToActivity2(Class<?> cls, String farmerCode) {

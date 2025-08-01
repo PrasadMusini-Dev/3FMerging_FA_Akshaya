@@ -122,8 +122,8 @@ public class ActiveMemberActivity extends BaseActivity {
         requestObj.add("fromDate", null);
         requestObj.add("toDate", null);
 
-        Log.d("www", APIConstantURL.checkQuickPaySubscription);
-        Log.d("www", requestObj.toString());
+        Log.d("xxx", APIConstantURL.checkQuickPaySubscription);
+        Log.d("xxx", requestObj.toString());
         ApiService service = ServiceFactory.createRetrofitService(this, ApiService.class);
         mSubscription = service.checkQuickPaySubscription(requestObj)
                 .subscribeOn(Schedulers.io())
@@ -138,16 +138,16 @@ public class ActiveMemberActivity extends BaseActivity {
                     public void onError(Throwable e) {
                         mdilogue.dismiss();
                         showDialog(ActiveMemberActivity.this, "Failed to load subscription details.");
-                        Log.d("www", e.toString());
+                        Log.d("xxx", e.toString());
                     }
 
                     @Override
                     public void onNext(QuickPaySubscriptionResponse response) {
                         mdilogue.dismiss();
-                        Log.d("www", "onNext called");
                         QuickPaySubscriptionModel mQuickPaySubscriptionModel = response.listResult.get(0);
 
                         boolean isValid = isDateValid(mQuickPaySubscriptionModel.getExpiryDate());
+                        Log.d("xxx", isValid + "");
                         if (response != null && response.isSuccess && response.listResult != null && !response.listResult.isEmpty() && isValid) {
                             QuickPaySubscriptionModel model = response.listResult.get(0);
 

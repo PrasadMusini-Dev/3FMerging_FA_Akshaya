@@ -98,10 +98,10 @@ public class Quickpay_SummaryActivity extends BaseActivity {
     String currentDate;
     String total;
     TextView terms;
-    TextView ok, getTerms, Click_here ;
+    TextView ok, getTerms, Click_here;
     //TextView ffbCostTxt, convenienceChargeTxt, closingBalanceTxt, totalAmount, text_flat_charge, text_quntity, text_quickpay_fee;
 
-    TextView  totalclosingBalanceTxt,totalffbcost, totalTransactionFee, totalQuickpayFee,totalpay;
+    TextView totalclosingBalanceTxt, totalffbcost, totalTransactionFee, totalQuickpayFee, totalpay;
 
     String Farmer_code;
     private Subscription mSubscription;
@@ -126,7 +126,7 @@ public class Quickpay_SummaryActivity extends BaseActivity {
 
 
     private boolean isSignatured = false;
-   // SignatureView signatureView;
+    // SignatureView signatureView;
     String path;
     List<String> ids_list = new ArrayList<>();
     List<String> dates_list = new ArrayList<>();
@@ -137,19 +137,21 @@ public class Quickpay_SummaryActivity extends BaseActivity {
     String result;
     double total_weight = 0.0;
     DecimalFormat df = new DecimalFormat("####0.00");
-    DecimalFormat dff = new DecimalFormat("####0.000");;
+    DecimalFormat dff = new DecimalFormat("####0.000");
+    ;
     LoginResponse created_user;
-    String statecode,statename;
+    String statecode, statename;
     String districtName;
     Integer districtId;
-    private Integer User_id,Cluster_id;
+    private Integer User_id, Cluster_id;
     private PinEntryEditText pinEntry;
     Button dialogButton;
     boolean QuickpayinProgress = false;
     boolean QuickpaySuccess = true;
     final int langID = SharedPrefsData.getInstance(this).getIntFromSharedPrefs("lang");
     private FarmerOtpResponceModel catagoriesList;
-    String farmer_full_name,Mobile_number,Farmername,farmername_base64;
+    String farmer_full_name, Mobile_number, Farmername, farmername_base64;
+
     @RequiresApi(api = Build.VERSION_CODES.KITKAT)
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -180,7 +182,7 @@ public class Quickpay_SummaryActivity extends BaseActivity {
             ids_list = (ArrayList<String>) getIntent().getSerializableExtra("collection_ids");
             dates_list = (ArrayList<String>) getIntent().getSerializableExtra("collection_dates");
             netweight_list = (ArrayList<Double>) getIntent().getSerializableExtra("collection_weight");
-            whs_Code =extras.getString("whsCode");
+            whs_Code = extras.getString("whsCode");
 
             ccstateName = extras.getString("ccstatename");
             ccstateCode = extras.getString("ccstatecode");
@@ -191,25 +193,25 @@ public class Quickpay_SummaryActivity extends BaseActivity {
 //            Log.e("ccstatecode==",ccstateCode);
 //            Log.e("ccdistrictName==",ccdistrictName);
 //            Log.e("ccdistrictId==",ccdistrictId + "");
-            Log.e("whs_Code==",whs_Code);
+            Log.e("whs_Code==", whs_Code);
         }
         for (int i = 0; i < ids_list.size(); i++) {
 
             String id = ids_list.get(i);
             String date = dates_list.get(i);
             double weight = netweight_list.get(i);
-            post_codes.add(id + "(" + weight +" MT"+ ")" );
+            post_codes.add(id + "(" + weight + " MT" + ")");
 
 
             total_weight = total_weight + weight;
-            Log.e("total_weight===",total_weight+"");
+            Log.e("total_weight===", total_weight + "");
 
             Log.e("post_ids==", String.valueOf(post_ids));
         }
 
 
         backImg = (ImageView) findViewById(R.id.back);
-      //  signatureView = (SignatureView) findViewById(R.id.signature_view);
+        //  signatureView = (SignatureView) findViewById(R.id.signature_view);
         Click_here = (TextView) findViewById(R.id.clear);
         save = (Button) findViewById(R.id.save);
 
@@ -242,17 +244,17 @@ public class Quickpay_SummaryActivity extends BaseActivity {
         created_user = SharedPrefsData.getCreatedUser(Quickpay_SummaryActivity.this);
         if (null != catagoriesList.getResult().getFarmerDetails().get(0).getMobileNumber()) {
 
-            Mobile_number =catagoriesList.getResult().getFarmerDetails().get(0).getContactNumber()+"," +catagoriesList.getResult().getFarmerDetails().get(0).getMobileNumber();
-        }else {
+            Mobile_number = catagoriesList.getResult().getFarmerDetails().get(0).getContactNumber() + "," + catagoriesList.getResult().getFarmerDetails().get(0).getMobileNumber();
+        } else {
             Mobile_number = catagoriesList.getResult().getFarmerDetails().get(0).getContactNumber();
         }
-        Farmername =farmer_full_name.replace("null", "");
-        Log.e("Farmername===", Farmername+"");
+        Farmername = farmer_full_name.replace("null", "");
+        Log.e("Farmername===", Farmername + "");
 //
-        User_id= created_user.getResult().getUserInfos().getId();
+        User_id = created_user.getResult().getUserInfos().getId();
         Log.e("created_user===", String.valueOf(User_id));
         statecode = catagoriesList.getResult().getFarmerDetails().get(0).getStateCode();
-        statename =catagoriesList.getResult().getFarmerDetails().get(0).getStateName();
+        statename = catagoriesList.getResult().getFarmerDetails().get(0).getStateName();
 
         districtId = SharedPrefsData.getInstance(this).getIntFromSharedPrefs("districtId");
         districtName = SharedPrefsData.getInstance(this).getStringFromSharedPrefs("districtName");
@@ -263,8 +265,8 @@ public class Quickpay_SummaryActivity extends BaseActivity {
 
         catagoriesList = SharedPrefsData.getCatagories(this);
         if (null != catagoriesList.getResult().getFarmerDetails().get(0).getClusterId() && 0 != catagoriesList.getResult().getFarmerDetails().get(0).getClusterId())
-            Cluster_id =  catagoriesList.getResult().getFarmerDetails().get(0).getClusterId();
-        Log.e("Cluster_id===",Cluster_id+"");
+            Cluster_id = catagoriesList.getResult().getFarmerDetails().get(0).getClusterId();
+        Log.e("Cluster_id===", Cluster_id + "");
 
 
         currentDate = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(new Date());
@@ -292,13 +294,17 @@ public class Quickpay_SummaryActivity extends BaseActivity {
         submit.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                Log.d("www", "1111");
                 if (validations()) {
+                    Log.d("www", "2222");
                     Double dues = totalamounttopay;
 
                     if (dues > 0.0) {
+                        Log.d("www", "3333");
                         signature_popup();
                     } else {
-                        showDialog(Quickpay_SummaryActivity.this,getString(R.string.enter_loan_amount));
+                        Log.d("www", "4444");
+                        showDialog(Quickpay_SummaryActivity.this, getString(R.string.enter_loan_amount));
                     }
                 }
             }
@@ -307,7 +313,7 @@ public class Quickpay_SummaryActivity extends BaseActivity {
         detailsrecyclerview.setHasFixedSize(true);
         detailsrecyclerview.setLayoutManager(new LinearLayoutManager(this));
 
-        if(isOnline()) {
+        if (isOnline()) {
 
 //            for (int i=0; i<dates_list.size(); i++){
 //
@@ -319,19 +325,19 @@ public class Quickpay_SummaryActivity extends BaseActivity {
 //            }
 //
             // Got all responces
-            QuickpayinProgress =true;
-            GetQuckPaySummary(dates_list,netweight_list,0,dates_list.size());
-        }
-        else {
+            QuickpayinProgress = true;
+            GetQuckPaySummary(dates_list, netweight_list, 0, dates_list.size());
+        } else {
             showDialog(Quickpay_SummaryActivity.this, getResources().getString(R.string.Internet));
         }
 
     }
 
     private void AddQuickPayOTP() {
-        mdilogue.show();;
+        mdilogue.show();
+        ;
         JsonObject object = Getotpreq();
-        Log.e("object==",object+"");
+        Log.e("object==", object + "");
         ApiService service = ServiceFactory.createRetrofitService(this, ApiService.class);
         mSubscription = service.post_quickpayotp(object)
                 .subscribeOn(Schedulers.newThread())
@@ -370,8 +376,9 @@ public class Quickpay_SummaryActivity extends BaseActivity {
                         }
 
 
-
-                    }});}
+                    }
+                });
+    }
 
     private JsonObject Getotpreq() {
         AddQuickPayOTP requestModel = new AddQuickPayOTP();
@@ -395,7 +402,7 @@ public class Quickpay_SummaryActivity extends BaseActivity {
 
         // set the custom dialog components - text, image and button
         TextView farmer_name = (TextView) dialog.findViewById(R.id.farmer_Code);
-        pinEntry =  dialog.findViewById(R.id.txt_pin_entry);
+        pinEntry = dialog.findViewById(R.id.txt_pin_entry);
 
         farmer_name.setText("" + farmer_full_name.replace("null", ""));
         //  ImageView image = (ImageView) dialog.findViewById(R.id.image);
@@ -407,10 +414,9 @@ public class Quickpay_SummaryActivity extends BaseActivity {
             @Override
             public void onClick(View v) {
                 if (pinEntry.getText() != null & pinEntry.getText().toString().trim() != "" & !TextUtils.isEmpty(pinEntry.getText())) {
-                    if (isOnline()){
-//                        IsQuickPayValid();
-                    }
-                    else {
+                    if (isOnline()) {
+                        IsQuickPayValid();
+                    } else {
                         showDialog(Quickpay_SummaryActivity.this, getResources().getString(R.string.Internet));
                     }
                 } else {
@@ -460,15 +466,16 @@ public class Quickpay_SummaryActivity extends BaseActivity {
                         if (resQuickPayOTP.getIsSuccess()) {
                             mdilogue.dismiss();
                             dialogButton.setEnabled(false);
-                            Log.e("success==",resQuickPayOTP.getEndUserMessage());
+                            Log.e("success==", resQuickPayOTP.getEndUserMessage());
 
                             submitReq();
-                        }
-                        else {
+                        } else {
                             showDialog(Quickpay_SummaryActivity.this, resQuickPayOTP.getEndUserMessage());
                         }
 
-                    }});}
+                    }
+                });
+    }
 
 
     private boolean validations() {
@@ -478,7 +485,6 @@ public class Quickpay_SummaryActivity extends BaseActivity {
             showDialog(Quickpay_SummaryActivity.this, getResources().getString(R.string.terms_agree));
             return false;
         }
-
 
 
         return true;
@@ -521,64 +527,66 @@ public class Quickpay_SummaryActivity extends BaseActivity {
         // cdate[index],
 
 
-        if (curentIndex < dates_list.size()){
+        if (curentIndex < dates_list.size()) {
 
 
             JsonObject object = GetReuestobject(Cdate.get(curentIndex), Cweightx.get(curentIndex));
             quickpayProcess(curentIndex, object);
-        }else{
+        } else {
 
             QuickpaySuccess = true;
             QuickpayinProgress = false;
             Log.d(TAG, "All API's Completed");
             Log.d(TAG, "DetailsListSize" + quickpaydetailslist.size() + "");
-            adapter = new Quickpaydetailsadapter(Quickpay_SummaryActivity.this, quickpaydetailslist, ids_list,dates_list);
+            adapter = new Quickpaydetailsadapter(Quickpay_SummaryActivity.this, quickpaydetailslist, ids_list, dates_list);
             detailsrecyclerview.setAdapter(adapter);
-            totalFFBcost =0;
+            totalFFBcost = 0;
 
-            for(int i =0; i < quickpaydetailslist.size(); i ++)
-            {
-                totalFFBcost = totalFFBcost+ quickpaydetailslist.get(i).getListResult().get(0).getFfbCost();
+            for (int i = 0; i < quickpaydetailslist.size(); i++) {
+                totalFFBcost = totalFFBcost + quickpaydetailslist.get(i).getListResult().get(0).getFfbCost();
                 totaltransactionfee = quickpaydetailslist.get(i).getListResult().get(0).getConvenienceCharge();
-                totalquickfee = totalquickfee+ quickpaydetailslist.get(i).getListResult().get(0).getQuickPay();
+                totalquickfee = totalquickfee + quickpaydetailslist.get(i).getListResult().get(0).getQuickPay();
                 totaldue = quickpaydetailslist.get(i).getListResult().get(0).getClosingBalance();
 
                 //totaldue = -450;
-                totalflatcharge = totalflatcharge+ quickpaydetailslist.get(i).getListResult().get(0).getFfbFlatCharge();
+                totalflatcharge = totalflatcharge + quickpaydetailslist.get(i).getListResult().get(0).getFfbFlatCharge();
                 totalamounttopay = totalamounttopay + quickpaydetailslist.get(i).getListResult().get(0).getTotal();
                 ffbflatchargelist.add(quickpaydetailslist.get(i).getListResult().get(0).getFfbFlatCharge());
 
             }
 
-            Log.d(TAG, "totalFFBcostis:"+totalFFBcost);
-            Log.d(TAG, "totaltransactionfeeis:"+totaltransactionfee);
-            Log.d(TAG, "totalquickfeeis:"+totalquickfee);
-            Log.d(TAG, "totaldueis:"+totaldue);
-            Log.d(TAG, "totalflatchargeis:"+totalflatcharge);
-            Log.d(TAG, "totalamounttopayis:"+totalamounttopay);
-            Log.d(TAG, "ffbflatchargelistis:"+ffbflatchargelist);
+            Log.d(TAG, "totalFFBcostis:" + totalFFBcost);
+            Log.d(TAG, "totaltransactionfeeis:" + totaltransactionfee);
+            Log.d(TAG, "totalquickfeeis:" + totalquickfee);
+            Log.d(TAG, "totaldueis:" + totaldue);
+            Log.d(TAG, "totalflatchargeis:" + totalflatcharge);
+            Log.d(TAG, "totalamounttopayis:" + totalamounttopay);
+            Log.d(TAG, "ffbflatchargelistis:" + ffbflatchargelist);
 
-            if (totalFFBcost > 0.0){
-                totalffbcost.setText(df.format(totalFFBcost));;
-            }else{
+            if (totalFFBcost > 0.0) {
+                totalffbcost.setText(df.format(totalFFBcost));
+                ;
+            } else {
                 totalffbcost.setText(" 0.00");
             }
 
-            if (totaltransactionfee > 0.0){
-                totalTransactionFee.setText("-" + df.format(totaltransactionfee));;
-            }else{
+            if (totaltransactionfee > 0.0) {
+                totalTransactionFee.setText("-" + df.format(totaltransactionfee));
+                ;
+            } else {
                 totalTransactionFee.setText(" 0.00");
             }
 
-            if (totalquickfee > 0.0){
-                totalQuickpayFee.setText("-" + df.format(totalquickfee));;
-            }else{
+            if (totalquickfee > 0.0) {
+                totalQuickpayFee.setText("-" + df.format(totalquickfee));
+                ;
+            } else {
                 totalQuickpayFee.setText(" 0.00");
             }
 
-            if (totaldue > 0.0){
-                totalclosingBalanceTxt.setText("-" +df.format(totaldue));
-            }else{
+            if (totaldue > 0.0) {
+                totalclosingBalanceTxt.setText("-" + df.format(totaldue));
+            } else {
                 totalclosingBalanceTxt.setText(" 0.00");
             }
 //
@@ -595,11 +603,10 @@ public class Quickpay_SummaryActivity extends BaseActivity {
             //We are not adding negative due amount ##CIS
 
             double totalDueamount = 0.0;
-            if(totaldue > 0.0)
-            {
-                totalDueamount  = totaldue;
+            if (totaldue > 0.0) {
+                totalDueamount = totaldue;
 
-            }else{
+            } else {
                 totalDueamount = 0.0;
             }
 //             formula  total = (ffbCost -transaction Fee   -quickpay fee )  - due
@@ -610,8 +617,6 @@ public class Quickpay_SummaryActivity extends BaseActivity {
             totalpay.setText(df.format(sumoftotalamounttopay));
 
         }
-
-
 
 
     }
@@ -723,26 +728,26 @@ public class Quickpay_SummaryActivity extends BaseActivity {
 //                                // totalAmount.setText(String.valueOf(getquickpayDetailsModel.getListResult().get(0).getTotal()));
 //                            }
 //                            text_quickpay_fee.setText("-" + df.format(getquickpayDetailsModel.getListResult().get(0).getQuickPay()));
-                            if (curentIndex < dates_list.size()){
+                            if (curentIndex < dates_list.size()) {
 
-                                GetQuckPaySummary(dates_list,netweight_list,curentIndex+1,dates_list.size());
-                            }else{
+                                GetQuckPaySummary(dates_list, netweight_list, curentIndex + 1, dates_list.size());
+                            } else {
 
                                 QuickpaySuccess = true;
                                 QuickpayinProgress = false;
                                 Log.d(TAG, "All API's Completed");
                                 Log.d(TAG, "DetailsListSize" + quickpaydetailslist.size() + "");
-                                adapter = new Quickpaydetailsadapter(Quickpay_SummaryActivity.this, quickpaydetailslist,ids_list, dates_list);
+                                adapter = new Quickpaydetailsadapter(Quickpay_SummaryActivity.this, quickpaydetailslist, ids_list, dates_list);
                                 detailsrecyclerview.setAdapter(adapter);
                             }
 
                         } else {
-                            Log.d(TAG, "QuickPay  Deatis #### Error or No Data" );
+                            Log.d(TAG, "QuickPay  Deatis #### Error or No Data");
 
                             QuickpaySuccess = false;
                             QuickpayinProgress = false;
                             Spanned test = Html.fromHtml(getString(R.string.ffbratenorthere));
-                            showwDialog(Quickpay_SummaryActivity.this,test);
+                            showwDialog(Quickpay_SummaryActivity.this, test);
                         }
 
                     }
@@ -875,23 +880,23 @@ public class Quickpay_SummaryActivity extends BaseActivity {
         if (ccstateCode != null && !ccstateCode.isEmpty() && !ccstateCode.equals("null")) {
             requestModel.setStateCode(ccstateCode);
 
-            if (!ccstateCode.startsWith("AP") ) {
+            if (!ccstateCode.startsWith("AP")) {
 
                 requestModel.setDistrictId(0);
 
-            }else{
+            } else {
                 requestModel.setDistrictId(ccdistrictId);
             }
 
-        }else{
+        } else {
 
             requestModel.setStateCode(statecode);
 
-            if (!statecode.startsWith("AP") ) {
+            if (!statecode.startsWith("AP")) {
 
                 requestModel.setDistrictId(0);
 
-            }else{
+            } else {
                 requestModel.setDistrictId(districtId);
             }
 
@@ -922,7 +927,6 @@ public class Quickpay_SummaryActivity extends BaseActivity {
 
         return new Gson().toJsonTree(requestModel).getAsJsonObject();
     }
-
 
 
     @RequiresApi(api = Build.VERSION_CODES.KITKAT)
@@ -962,7 +966,7 @@ public class Quickpay_SummaryActivity extends BaseActivity {
                         mdilogue.dismiss();
                         if (quickPayResponce.getIsSuccess()) {
                             result = quickPayResponce.getResult();
-                            Log.e("result===",result);
+                            Log.e("result===", result);
                             showSuccesspdf(result);
 
                         } else {
@@ -1018,7 +1022,6 @@ public class Quickpay_SummaryActivity extends BaseActivity {
 //                        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
 //                        startActivity(intent);
 //                        finish();
-
 
 
             }
@@ -1104,7 +1107,7 @@ public class Quickpay_SummaryActivity extends BaseActivity {
 //        Double avgffbcost = sum/dates_list.size();
 //        Log.d(TAG, "Avg FFB Cost is: " + avgffbcost);
 
-        Double avgffbcost = totalflatcharge/dates_list.size();
+        Double avgffbcost = totalflatcharge / dates_list.size();
         Log.d(TAG, "Avg FFB Cost is: " + avgffbcost);
 
 
@@ -1125,26 +1128,26 @@ public class Quickpay_SummaryActivity extends BaseActivity {
         if (ccstateCode != null && !ccstateCode.isEmpty() && !ccstateCode.equals("null")) {
             requestModel.setStateCode(ccstateCode);
 
-            if (!ccstateCode.startsWith("AP") ) {
+            if (!ccstateCode.startsWith("AP")) {
 
                 requestModel.setDistrictId(0);
                 requestModel.setDistrictName("null");
 
-            }else{
+            } else {
                 requestModel.setDistrictId(ccdistrictId);
                 requestModel.setDistrictName(ccdistrictName);
             }
 
-        }else{
+        } else {
 
             requestModel.setStateCode(statecode);
 
-            if (!statecode.startsWith("AP") ) {
+            if (!statecode.startsWith("AP")) {
 
                 requestModel.setDistrictId(0);
                 requestModel.setDistrictName("null");
 
-            }else{
+            } else {
                 requestModel.setDistrictId(districtId);
                 requestModel.setDistrictName(districtName);
             }
@@ -1153,7 +1156,7 @@ public class Quickpay_SummaryActivity extends BaseActivity {
 
         if (ccstateName != null && !ccstateName.isEmpty() && !ccstateName.equals("null")) {
             requestModel.setStateName(ccstateName);
-        }else{
+        } else {
             requestModel.setStateName(statename);
         }
 
@@ -1167,13 +1170,12 @@ public class Quickpay_SummaryActivity extends BaseActivity {
 
         requestModel.setFfbCost(avgffbcost);
 
-        if(totaldue > 0.0){
+        if (totaldue > 0.0) {
             requestModel.setClosingBalance(totaldue);
-        }else {
+        } else {
 
             requestModel.setClosingBalance(0.0);
         }
-
 
 
 //        if(null != totalclosingBalanceTxt.getText() & !TextUtils.isEmpty(totalclosingBalanceTxt.getText()))
@@ -1188,7 +1190,7 @@ public class Quickpay_SummaryActivity extends BaseActivity {
             String id = ids_list.get(i);
             String date = dates_list.get(i);
             double weight = netweight_list.get(i);
-            post_ids.add(id + "|" + weight + "|" + date + "|"+ ffbflatchargelist.get(i) + "");
+            post_ids.add(id + "|" + weight + "|" + date + "|" + ffbflatchargelist.get(i) + "");
 
         }
 
@@ -1339,8 +1341,7 @@ public class Quickpay_SummaryActivity extends BaseActivity {
         }
     }
 
-    private class PdfWebViewClient extends WebViewClient
-    {
+    private class PdfWebViewClient extends WebViewClient {
         private static final String TAG = "PdfWebViewClient";
         private static final String PDF_EXTENSION = ".pdf";
         private static final String PDF_VIEWER_URL = "http://docs.google.com/gview?embedded=true&url=";
@@ -1350,22 +1351,18 @@ public class Quickpay_SummaryActivity extends BaseActivity {
         private ProgressDialog mProgressDialog;
         private boolean isLoadingPdfUrl;
 
-        public PdfWebViewClient(Context context, WebView webView)
-        {
+        public PdfWebViewClient(Context context, WebView webView) {
             mContext = context;
             mWebView = webView;
             mWebView.setWebViewClient(this);
         }
 
-        public void loadPdfUrl(String url)
-        {
+        public void loadPdfUrl(String url) {
             mWebView.stopLoading();
 
-            if (!TextUtils.isEmpty(url))
-            {
+            if (!TextUtils.isEmpty(url)) {
                 isLoadingPdfUrl = isPdfUrl(url);
-                if (isLoadingPdfUrl)
-                {
+                if (isLoadingPdfUrl) {
                     mWebView.clearHistory();
                 }
 
@@ -1377,56 +1374,47 @@ public class Quickpay_SummaryActivity extends BaseActivity {
 
         @SuppressWarnings("deprecation")
         @Override
-        public boolean shouldOverrideUrlLoading(WebView webView, String url)
-        {
+        public boolean shouldOverrideUrlLoading(WebView webView, String url) {
             return shouldOverrideUrlLoading(result);
         }
 
         @SuppressWarnings("deprecation")
         @Override
-        public void onReceivedError(WebView webView, int errorCode, String description, String failingUrl)
-        {
+        public void onReceivedError(WebView webView, int errorCode, String description, String failingUrl) {
             handleError(errorCode, description.toString(), failingUrl);
         }
 
         @TargetApi(Build.VERSION_CODES.N)
         @Override
-        public boolean shouldOverrideUrlLoading(WebView webView, WebResourceRequest request)
-        {
+        public boolean shouldOverrideUrlLoading(WebView webView, WebResourceRequest request) {
             final Uri uri = request.getUrl();
             return shouldOverrideUrlLoading(webView, uri.toString());
         }
 
         @TargetApi(Build.VERSION_CODES.N)
         @Override
-        public void onReceivedError(final WebView webView, final WebResourceRequest request, final WebResourceError error)
-        {
+        public void onReceivedError(final WebView webView, final WebResourceRequest request, final WebResourceError error) {
             final Uri uri = request.getUrl();
             handleError(error.getErrorCode(), error.getDescription().toString(), uri.toString());
         }
 
         @Override
-        public void onPageFinished(final WebView view, final String url)
-        {
+        public void onPageFinished(final WebView view, final String url) {
             Log.i(TAG, "Finished loading. URL : " + url);
             dismissProgressDialog();
         }
 
-        private boolean shouldOverrideUrlLoading(final String result)
-        {
+        private boolean shouldOverrideUrlLoading(final String result) {
             Log.i(TAG, "shouldOverrideUrlLoading() URL : " + result);
 
-            if (!isLoadingPdfUrl && isPdfUrl(result))
-            {
+            if (!isLoadingPdfUrl && isPdfUrl(result)) {
                 mWebView.stopLoading();
 
                 final String pdfUrl = PDF_VIEWER_URL + result;
 
-                new Handler().postDelayed(new Runnable()
-                {
+                new Handler().postDelayed(new Runnable() {
                     @Override
-                    public void run()
-                    {
+                    public void run() {
                         loadPdfUrl(pdfUrl);
                     }
                 }, 300);
@@ -1437,34 +1425,27 @@ public class Quickpay_SummaryActivity extends BaseActivity {
             return false; // Load url in the webView itself
         }
 
-        private void handleError(final int errorCode, final String description, final String failingUrl)
-        {
+        private void handleError(final int errorCode, final String description, final String failingUrl) {
             Log.e(TAG, "Error : " + errorCode + ", " + description + " URL : " + failingUrl);
         }
 
-        private void showProgressDialog()
-        {
+        private void showProgressDialog() {
             dismissProgressDialog();
             mProgressDialog = ProgressDialog.show(mContext, "", "Loading...");
         }
 
-        private void dismissProgressDialog()
-        {
-            if (mProgressDialog != null && mProgressDialog.isShowing())
-            {
+        private void dismissProgressDialog() {
+            if (mProgressDialog != null && mProgressDialog.isShowing()) {
                 mProgressDialog.dismiss();
                 mProgressDialog = null;
             }
         }
 
-        private boolean isPdfUrl(String url)
-        {
-            if (!TextUtils.isEmpty(url))
-            {
+        private boolean isPdfUrl(String url) {
+            if (!TextUtils.isEmpty(url)) {
                 url = url.trim();
                 int lastIndex = url.toLowerCase().lastIndexOf(PDF_EXTENSION);
-                if (lastIndex != -1)
-                {
+                if (lastIndex != -1) {
                     return url.substring(lastIndex).equalsIgnoreCase(PDF_EXTENSION);
                 }
             }
