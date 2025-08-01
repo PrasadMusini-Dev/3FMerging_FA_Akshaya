@@ -535,9 +535,9 @@ public class CommonUtil {
             StringBuilder sb = new StringBuilder();
             for (String s : array) {
 
-                sb.append(s).append(",");
+                sb.append(s).append(",\n");
             }
-            result = sb.deleteCharAt(sb.length() - 1).toString();
+            result = sb.deleteCharAt(sb.length() - 2).toString();
         }
         Log.d("Commonutil ","--- analysis ----->> List to string -->>"+result);
         return result;

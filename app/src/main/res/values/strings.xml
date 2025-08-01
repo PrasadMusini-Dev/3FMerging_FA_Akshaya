@@ -1090,7 +1090,7 @@
     <string name="vehicle_type">Vehicle Type</string>
     <string name="fromlocation">From Location </string>
     <string name="tolocation">To Location </string>
-    <string name="transportprice">Transport Price (Rs.)</string>
+    <string name="transportprice">Transport Price (Rs)</string>
     <string name="str_select_plots">Select Plot(s)</string>
     <string name="Validtransport">Please Select Transport Type</string>
     <string name="Validlist">Please Select At least One Plot</string>
