@@ -630,10 +630,9 @@
     <string name="Godown_name">Godown</string>
 
 
-    -
-    <string name="product_quantity">
 
--<![CDATA[Product & Quantity]]>
+    <string name="product_quantity">
+<![CDATA[Product & Quantity]]>
 </string>
 
     <string name="qucick_success">QuickPay Request Raised Successfully</string>

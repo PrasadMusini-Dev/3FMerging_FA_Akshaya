@@ -429,7 +429,10 @@ public class ModelBioLabAdapter extends RecyclerView.Adapter<ModelBioLabAdapter.
         Product_Name.setText(": "+ProductName);
         product_price.setText("  "+df.format(Math.round(discount_price)));
         discountprice.setText(": "+df.format(Math.round(price)));
-        if(product_size!=null && Integer.valueOf( product_size)!=0) {
+//        if(product_size!=null && Integer.valueOf( product_size)!=0) {
+//            productsize.setText(": " + product_size + " " + Product_uom);
+//        }
+        if (product_size != null && Double.valueOf(product_size) != 0) {
             productsize.setText(": " + product_size + " " + Product_uom);
         }
         else{
