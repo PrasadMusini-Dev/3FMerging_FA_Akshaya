@@ -160,7 +160,7 @@ public class MainActivity extends BaseActivity implements AdapterView.OnItemSele
         Date firstDateOfPreviousMonth = aCalendar.getTime();
 
 
-      //  Calendar aCalendar = Calendar.getInstance();
+        //  Calendar aCalendar = Calendar.getInstance();
         aCalendar.set(Calendar.DATE, 1);
         aCalendar.add(Calendar.MONTH, -2);
 //        Date lastDateOfPreviousMonth = aCalendar.getTime();
@@ -210,25 +210,25 @@ public class MainActivity extends BaseActivity implements AdapterView.OnItemSele
                             public void onDateMonth(int month, int startDate, int endDate, int year, String monthLabel) {
                                 //fromText.setText(startDate + "/" + (month) + "/" + year);
 
-                            if (CurrentYear == year){
+                                if (CurrentYear == year){
 
-                               if(month <= CurrentMonth){
+                                    if(month <= CurrentMonth){
 
-                                   fromText.setText(startDate + "/" + (month) + "/" + year);
-                               }
-                                else{
+                                        fromText.setText(startDate + "/" + (month) + "/" + year);
+                                    }
+                                    else{
 
-                                   Toast.makeText(getApplicationContext(), getResources().getString(R.string.unableselect), Toast.LENGTH_LONG).show();
-                               }
-                            }
-                            else if(CurrentYear < year) {
+                                        Toast.makeText(getApplicationContext(), getResources().getString(R.string.unableselect), Toast.LENGTH_LONG).show();
+                                    }
+                                }
+                                else if(CurrentYear < year) {
 
-                                Toast.makeText(getApplicationContext(), getResources().getString(R.string.unableselect), Toast.LENGTH_LONG).show();
+                                    Toast.makeText(getApplicationContext(), getResources().getString(R.string.unableselect), Toast.LENGTH_LONG).show();
 
-                            }
-                            else if(CurrentYear >year) {
-                                fromText.setText(startDate + "/" + (month) + "/" + year);
-                            }
+                                }
+                                else if(CurrentYear >year) {
+                                    fromText.setText(startDate + "/" + (month) + "/" + year);
+                                }
                             }
                         })
                         .setNegativeButton(new OnCancelMonthDialogListener() {
@@ -358,7 +358,7 @@ public class MainActivity extends BaseActivity implements AdapterView.OnItemSele
                         date1 = formatter.parse(fromString);
 
                         Date date2 = formatter.parse(toString);
-                       String currentDatee = new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).format(new Date());
+                        String currentDatee = new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).format(new Date());
                         Date todate = formatter.parse(currentDatee);
 
 
@@ -502,7 +502,7 @@ public class MainActivity extends BaseActivity implements AdapterView.OnItemSele
         @Override
         public Fragment getItem(int position) {
 
-         //  String selectedText= SharedPrefsData.getInstance(getApplicationContext()).getStringFromSharedPrefs("sitem");
+            //  String selectedText= SharedPrefsData.getInstance(getApplicationContext()).getStringFromSharedPrefs("sitem");
             switch (position) {
                 case 0:
 

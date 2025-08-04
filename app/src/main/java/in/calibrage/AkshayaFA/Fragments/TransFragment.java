@@ -202,7 +202,7 @@ public class TransFragment extends BaseFragment {
                         mdilogue.dismiss();
                         pay_adapter.clearAllDataa();
 
-                        showDialog(getActivity(), getString(R.string.server_error));
+                        //  showDialog(getActivity(), getString(R.string.server_error));
                     }
 
                     @Override
@@ -280,16 +280,13 @@ public class TransFragment extends BaseFragment {
         return new Gson().toJsonTree(requestModel).getAsJsonObject();
     }
 
-//    @Override
-//    public void onResume() {
-//        super.onResume();
-//        getContext().registerReceiver(mNotificationReceiver, new IntentFilter("KEY"));
-//    }
     @Override
     public void onResume() {
         super.onResume();
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            getContext().registerReceiver(mNotificationReceiver, new IntentFilter("KEY"), Context.RECEIVER_NOT_EXPORTED);
+        if (Build.VERSION.SDK_INT >= 34 && getContext().getApplicationInfo().targetSdkVersion >= 34) {
+            requireContext().registerReceiver(mNotificationReceiver, new IntentFilter("KEY"), Context.RECEIVER_EXPORTED);
+        } else {
+            requireContext().registerReceiver(mNotificationReceiver, new IntentFilter("KEY"));
         }
     }
 
