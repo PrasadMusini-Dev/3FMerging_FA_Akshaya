@@ -359,9 +359,9 @@ public class OtpActivity extends BaseActivity {
                         }
 
                         // If no matching request type is found, show an error message
-                        if (!isRequestTypeAvailable) {
-                            showDialog(OtpActivity.this, Requested_type+" service was not available for the " + statename);
-                        }
+//                        if (!isRequestTypeAvailable) {
+//                            showDialog(OtpActivity.this, Requested_type+" service was not available for the " + statename);
+//                        }
                     }
                 });
     }
