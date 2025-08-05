@@ -481,9 +481,9 @@ public class Farmar_Login extends BaseActivity {
                             }
                         }
 
-                        if (!isRequestTypeAvailable) {
+                        /*if (!isRequestTypeAvailable) {
                             showDialog(Farmar_Login.this, Request_Type+" service was not available for the " + statename);
-                        }
+                        }*/
                     }
                 });
     }

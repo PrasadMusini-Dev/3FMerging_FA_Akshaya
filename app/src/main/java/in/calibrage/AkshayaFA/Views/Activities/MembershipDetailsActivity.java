@@ -1,6 +1,9 @@
 package in.calibrage.AkshayaFA.Views.Activities;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
@@ -35,6 +38,24 @@ public class MembershipDetailsActivity extends AppCompatActivity {
         farmerCode = findViewById(R.id.farmerCode);
 
         String data = getIntent().getStringExtra("subscriptionData");
+        ImageView backImg, home_btn;
+        home_btn = findViewById(R.id.home_btn);
+        backImg = findViewById(R.id.back);
+
+        home_btn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(getApplicationContext(), HomeActivity.class);
+                startActivity(intent);
+            }
+        });
+        backImg.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                finish();
+            }
+        });
+
         if (data != null) {
             QuickPaySubscriptionModel model = new Gson().fromJson(data, QuickPaySubscriptionModel.class);
             setData(model);
