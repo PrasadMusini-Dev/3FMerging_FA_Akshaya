@@ -120,7 +120,7 @@ public class Visit_request_Activity extends BaseActivity implements View.OnClick
     String RandomAudioFileName = "ABCDEFGHIJKLMNOP";
     public static final int RequestPermissionCode = 1;
     MediaPlayer mediaPlayer;
-String clustername;
+    String clustername;
     EditText comments;
     boolean flag = false;
     int pos;
@@ -1021,6 +1021,7 @@ String clustername;
             stopRecording();
         } else if (id == R.id.imageViewPlay) {
             Log.e("xxx", "onClick: " + fileName);
+            Log.e("xxx", "isPlaying: " + isPlaying + " | " + fileName);
             if (!isPlaying && fileName != null) {
                 isPlaying = true;
                 if (mPlayer != null) {
@@ -1075,13 +1076,13 @@ String clustername;
         mRecorder.setAudioSource(MediaRecorder.AudioSource.MIC);
         mRecorder.setOutputFormat(MediaRecorder.OutputFormat.THREE_GPP);
 
-        File root = android.os.Environment.getExternalStorageDirectory();
-        File file = new File(root.getAbsolutePath() + "/3FAkshaya/Audios");
+        // Use app-specific directory
+        File file = new File(getExternalFilesDir(Environment.DIRECTORY_MUSIC), "3FAkshaya/Audios");
         if (!file.exists()) {
             file.mkdirs();
         }
 
-        fileName = root.getAbsolutePath() + "/3FAkshaya/Audios/" + String.valueOf(System.currentTimeMillis() + ".mp3");
+        fileName = new File(file, System.currentTimeMillis() + ".3gp").getAbsolutePath();
         Log.d("filename===1049", fileName);
         mRecorder.setOutputFile(fileName);
         mRecorder.setAudioEncoder(MediaRecorder.AudioEncoder.AAC);
@@ -1095,8 +1096,6 @@ String clustername;
         lastProgress = 0;
         seekBar.setProgress(0);
         stopPlaying();
-        // making the imageview a stop button
-        //starting the chronometer
         chronometer.setBase(SystemClock.elapsedRealtime());
         chronometer.start();
     }
@@ -1115,7 +1114,7 @@ String clustername;
         chronometer.stop();
         chronometer.setBase(SystemClock.elapsedRealtime());
         //showing the play button
-      //  Toast.makeText(this, "Recording saved successfully.", Toast.LENGTH_SHORT).show();
+        //  Toast.makeText(this, "Recording saved successfully.", Toast.LENGTH_SHORT).show();
     }
 
 
@@ -1126,7 +1125,7 @@ String clustername;
             mPlayer.prepare();
             mPlayer.start();
         } catch (IOException e) {
-            Log.e("LOG_TAG", "prepare() failed");
+            Log.e("xxx", "prepare() failed");
         }
         //making the imageview pause button
         imageViewPlay.setImageResource(R.drawable.ic_pause);
@@ -1187,7 +1186,6 @@ String clustername;
 
 
     private String doFileUpload(File f){
-
 
         byte[] bytes = new byte[0];
         try {
