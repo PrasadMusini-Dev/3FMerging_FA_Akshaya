@@ -354,7 +354,6 @@ public class OtpActivity extends BaseActivity {
                                     isRequestTypeAvailable = true;
                                     break;
                                 }
-                                
                             }
                         }
 

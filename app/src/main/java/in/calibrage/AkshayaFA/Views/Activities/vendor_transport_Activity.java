@@ -370,22 +370,15 @@ public class vendor_transport_Activity extends BaseActivity implements DatePicke
         button_submit.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-
-                if ((!(pref_date.getText().toString().matches("")) && !(expquantatity.getText().toString().matches("")) && quickPayCheckBox.isChecked())) {
-                    if (quickPayCheckBox.isChecked()) {
-                        if (isOnline())
-                            AddvendortransportRequestHeader();
-                        else {
-                            showDialog(vendor_transport_Activity.this, getResources().getString(R.string.Internet));
-                            //Toast.makeText(LoginActivity.this, "Please Check Internet Connection ", Toast.LENGTH_SHORT).show();
-                        }
-                    } else {
-                        showDialog(vendor_transport_Activity.this, "Please Accept the Terms and Conditions");
+                if (validations()) {
+                    if (isOnline())
+                        AddvendortransportRequestHeader();
+                    else {
+                        showDialog(vendor_transport_Activity.this, getResources().getString(R.string.Internet));
+                        //Toast.makeText(LoginActivity.this, "Please Check Internet Connection ", Toast.LENGTH_SHORT).show();
                     }
                 }
             }
-
-
         });
 
     }
@@ -562,31 +555,22 @@ public class vendor_transport_Activity extends BaseActivity implements DatePicke
 
 
     private boolean validations() {
-        if (quickPayCheckBox.isChecked()) {
-            if (expquantatity.getText().toString().matches("")) {
-                // Toasty.error(LabourActivity.this, "Please Select the Date", Toast.LENGTH_SHORT).show();
-                showDialog(vendor_transport_Activity.this, getResources().getString(R.string.enterquantity));
-                return false;
-            }
-            if (pref_date.getText().toString().matches("")) {
-                // Toasty.error(LabourActivity.this, "Please Select the Date", Toast.LENGTH_SHORT).show();
-                showDialog(vendor_transport_Activity.this, getResources().getString(R.string.date_selectiomn));
-                return false;
-            }
-        } else {
-//                    Toast.makeText(this, "Please Accept the Terms and Conditions", Toast.LENGTH_SHORT).show();
-            showDialog(vendor_transport_Activity.this, "Please Accept the Terms and Conditions");
+
+        if (pref_date.getText().toString().matches("")) {
+            // Toasty.error(LabourActivity.this, "Please Select the Date", Toast.LENGTH_SHORT).show();
+            showDialog(vendor_transport_Activity.this, getResources().getString(R.string.date_selectiomn));
+            return false;
         }
-//        if (expquantatity.getText().toString().matches("")) {
-//            // Toasty.error(LabourActivity.this, "Please Select the Date", Toast.LENGTH_SHORT).show();
-//            showDialog(vendor_transport_Activity.this, getResources().getString(R.string.enterquantity));
-//            return false;
-//        }
-//        if (pref_date.getText().toString().matches("")) {
-//            // Toasty.error(LabourActivity.this, "Please Select the Date", Toast.LENGTH_SHORT).show();
-//            showDialog(vendor_transport_Activity.this, getResources().getString(R.string.date_selectiomn));
-//            return false;
-//        }
+        if (expquantatity.getText().toString().matches("")) {
+            // Toasty.error(LabourActivity.this, "Please Select the Date", Toast.LENGTH_SHORT).show();
+            showDialog(vendor_transport_Activity.this, getResources().getString(R.string.enterquantity));
+            return false;
+        }
+
+        if (!quickPayCheckBox.isChecked()) {
+            showDialog(vendor_transport_Activity.this, "Please Accept the Terms and Conditions");
+            return false;
+        }
 
         return true;
     }
