@@ -36,6 +36,7 @@ public static  final String LOCAL_URL="http://182.18.157.215/3FAkshaya/API/api/"
     String GetLabourTermsandConditions ="LabourServiceCost/GetLabourServiceCost/null";
     String GetQuickpayDetails ="QuickPayRequest/GetQuickpayDetailsByFarmerCode";
    String AddQuickPayOTP ="QuickPayRequest/AddQuickPayOTP";
+    String AddQuickPayMembershipOTP ="QuickPayMembership/AddQuickPayMembershipOTP";
     String GetIssue = "TypeCdDmt/10";
     String post_quickpay = "QuickPayRequest/AddQuickpayRequest";
     String post_visit = "RequestHeader/AddVisitRequest";

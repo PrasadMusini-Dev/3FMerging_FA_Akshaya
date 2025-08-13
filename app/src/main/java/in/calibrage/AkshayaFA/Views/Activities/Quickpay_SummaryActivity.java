@@ -934,7 +934,7 @@ public class Quickpay_SummaryActivity extends BaseActivity {
 
         mdilogue.show();
         JsonObject object = quickReuestobject();
-
+Log.d("www", object.toString());
         ApiService service = ServiceFactory.createRetrofitService(this, ApiService.class);
         mSubscription = service.postquickpay(object)
                 .subscribeOn(Schedulers.newThread())

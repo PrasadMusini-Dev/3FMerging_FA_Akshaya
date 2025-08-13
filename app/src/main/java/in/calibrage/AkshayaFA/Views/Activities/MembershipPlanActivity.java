@@ -300,7 +300,7 @@ public class MembershipPlanActivity extends BaseActivity {
         JsonObject object = Getotpreq();
         Log.e("object==", object + "");
         ApiService service = ServiceFactory.createRetrofitService(this, ApiService.class);
-        mSubscription = service.post_quickpayotp(object)
+        mSubscription = service.postQuickpayMembershipOtp(object)
                 .subscribeOn(Schedulers.newThread())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(new Subscriber<QuickPayOTPres>() {

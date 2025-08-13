@@ -305,6 +305,10 @@ public interface ApiService {
     Observable<QuickPayOTPres> post_quickpayotp(@Body JsonObject data);
 
 
+    @POST(APIConstantURL.AddQuickPayMembershipOTP)
+    Observable<QuickPayOTPres> postQuickpayMembershipOtp(@Body JsonObject data);
+
+
     @POST(APIConstantURL.HolidayList)
     Observable<RespHoliday> postholiday(@Body JsonObject data);
     @GET
