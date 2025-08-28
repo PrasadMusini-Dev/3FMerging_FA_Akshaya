@@ -2,12 +2,12 @@ package in.calibrage.AkshayaFA.service;
 
 public interface APIConstantURL {
 
-//public static  final  String LOCAL_URL="https://3fakshaya.com/api/"; //16th july live
+public static  final  String LOCAL_URL="https://3fakshaya.com/api/"; //16th july live
 //public static  final  String LOCAL_URL="http://103.241.144.240:9098/api/";
 //public static  final  String LOCAL_URL="http://103.241.144.240:9096/api/";
 
 //    public static  final String LOCAL_URL = "http://3.108.135.34/3FAkshaya_UAT/API/api/"; // AWS UAT
-public static  final String LOCAL_URL="http://182.18.157.215/3FAkshaya/API/api/";//test local
+//public static  final String LOCAL_URL="http://182.18.157.215/3FAkshaya/API/api/";//test localData
 //
     //String LookUpCategory = "GetActiveLookUp/9";
     String Login = "User/Login";

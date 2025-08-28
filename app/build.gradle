@@ -11,23 +11,23 @@ android {
 
         minSdkVersion 23
         targetSdkVersion 34
-        versionCode 24
-        versionName "24.0" //6th march
+        versionCode 25
+        versionName "25.0" //6th march
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
 
         multiDexEnabled true
     }
     buildTypes {
-//        release {
-//            lintOptions {
-//                disable 'MissingTranslation'
-//                checkReleaseBuilds false
-//                abortOnError false
-//            }
-//            minifyEnabled false
-//            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-//
-//        }
+        release {
+            lintOptions {
+                disable 'MissingTranslation'
+                checkReleaseBuilds false
+                abortOnError false
+            }
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+
+        }
     }
 }
 
